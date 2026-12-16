@@ -16,7 +16,8 @@ geen gegevens in je Pelckmans-account.
 - Kies daar de startschermindeling en pas de donkerblauwe kleur van Pelckmans,
   Portaal++ en de digiboekzijbalk aan, of herstel de oorspronkelijke kleur.
 - Kies voor de tekst en pictogrammen op de digiboekzijbalk automatisch de
-  contrasterende kleur, of stel zwart of wit handmatig in.
+  contrasterende kleur, of geef handmatig de voorkeur aan zwart of wit. Bij
+  onvoldoende contrast wordt de leesbare kleur gebruikt.
 - Bekijk of wis opgeslagen volgordes via het extensiemenu.
 
 ## Installeren in Chrome

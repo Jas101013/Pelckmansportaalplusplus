@@ -2,6 +2,7 @@
   const ACCENT_STORAGE_KEY = "pelckmans-portaal-plus-plus:accent-color";
   const CONTRAST_COLOR_STORAGE_KEY = "pelckmans-portaal-plus-plus:contrast-color";
   const CONTRAST_COLORS = new Set(["auto", "black", "white"]);
+  const MIN_CONTRAST_RATIO = 4.5;
   let savedAccentColor = null;
   let savedContrastColor = "auto";
 
@@ -18,11 +19,11 @@
   }
 
   function getContrastColor(color, preference) {
-    if (preference === "black") return "#000000";
-    if (preference === "white") return "#ffffff";
     const luminance = getLuminance(color);
     const whiteContrast = 1.05 / (luminance + 0.05);
     const blackContrast = (luminance + 0.05) / 0.05;
+    if (preference === "black" && blackContrast >= MIN_CONTRAST_RATIO) return "#000000";
+    if (preference === "white" && whiteContrast >= MIN_CONTRAST_RATIO) return "#ffffff";
     return whiteContrast >= blackContrast ? "#ffffff" : "#000000";
   }
 
