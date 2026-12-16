@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Pelckmans Portaal++",
   "version": "1.0.0",
-  "description": "Reorder your pinned Lesmethodes on Pelckmans Portaal.",
+  "description": "Pas de indeling en themakleur aan en orden je lesmethodes op Pelckmans Portaal.",
   "permissions": ["storage"],
   "host_permissions": ["https://www.pelckmansportaal.be/*"],
   "action": {
