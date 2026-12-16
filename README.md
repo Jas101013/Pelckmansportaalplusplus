@@ -11,8 +11,8 @@ geen gegevens in je Pelckmans-account.
   standaardindeling), **Klein raster** en **Lijst**.
 - Schakel **Volgorde aanpassen** in bij **Gepinde lesmethodes** of
   **Actieve lesmethodes** en verplaats kaarten met de pijltjes.
-- Open een digiboek rechtstreeks via de boekkaart op de methodepagina; de knop
-  **Digiboek** opent daar de inhoudstafel.
+- Open een digiboek in een nieuw tabblad via de boekkaart op de methodepagina;
+  de knop **Digiboek** opent daar de inhoudstafel.
 - Open **Instellingen** naast **Profiel** in de bovenste navigatiebalk voor
   alle weergave- en themaopties.
 - Kies daar de startschermindeling en pas de donkerblauwe kleur van Pelckmans,
