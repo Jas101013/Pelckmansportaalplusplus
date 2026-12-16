@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pelckmans Portaal++</title>
+    <link rel="stylesheet" href="popup.css">
+    <script src="popup.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="brand">Pelckmans Portaal++</p>
+        <h1>Jouw lesmethodes</h1>
+      </header>
+
+      <p class="instructions">
+        Open de portaalpagina en kies <strong>Volgorde aanpassen</strong> bij
+        <strong>Gepinde lesmethodes</strong>. Gebruik de knoppen op de kaarten
+        om ze te verplaatsen.
+      </p>
+
+      <a class="open-link" href="https://www.pelckmansportaal.be/" target="_blank" rel="noreferrer">
+        Open Pelckmans Portaal
+      </a>
+
+      <section aria-labelledby="saved-title">
+        <h2 id="saved-title">Opgeslagen volgorde</h2>
+        <p id="saved-status" role="status">Laden...</p>
+        <button id="reset-order" type="button" disabled>Wis opgeslagen volgorde</button>
+        <p class="note">Na wissen: vernieuw de portaalpagina voor de standaardvolgorde.</p>
+      </section>
+    </main>
+  </body>
+</html>
