@@ -1,5 +1,58 @@
+.pplus-layout-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-block: 0.75rem 1rem;
+  color: #514d60;
+  font: 500 0.875rem/1.2 system-ui, sans-serif;
+}
+
+.pplus-layout-label {
+  margin-inline-end: 0.25rem;
+}
+
+.pplus-layout-button {
+  display: inline-flex;
+  min-height: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid #ded9e9;
+  border-radius: 0.6rem;
+  background: #fff;
+  color: #514d60;
+  cursor: pointer;
+  font: inherit;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.pplus-layout-button svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.pplus-layout-button[aria-pressed="true"] {
+  border-color: #6247d8;
+  background: #f2efff;
+  color: #4e34bc;
+  box-shadow: 0 0 0 1px #6247d8;
+}
+
+.pplus-layout-button:hover,
+.pplus-layout-button:focus-visible {
+  border-color: #8d78e4;
+}
+
 .pplus-order-toggle {
-  margin-inline-start: 1rem;
+  margin-inline-start: 0.75rem;
   padding: 0.45rem 0.8rem;
   border: 1px solid #6d4aff;
   border-radius: 999px;
@@ -35,9 +88,9 @@ section[data-pplus-reordering="true"] article {
 
 .pplus-order-button {
   display: grid;
-  min-width: 4.5rem;
-  height: 2rem;
-  padding: 0 0.4rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
   place-items: center;
   border: 1px solid #d5ccff;
   border-radius: 0.5rem;
