@@ -31,14 +31,48 @@ html[data-pplus-custom-theme="true"] .pbb-sidebar__spacer {
 }
 
 html[data-pplus-custom-theme="true"] .pbb-sidebar__switch,
-html[data-pplus-custom-theme="true"] .pbb-sidebar__switch .pbb-hamburger {
-  background-color: var(--pplus-accent, #027390) !important;
+html[data-pplus-custom-theme="true"] .pbb-sidebar__switch:hover,
+html[data-pplus-custom-theme="true"] .pbb-sidebar__switch:focus-within {
+  background: var(--pplus-accent, #027390) !important;
 }
 
-html[data-pplus-custom-theme="true"] .pbb-sidebar__switch:hover,
-html[data-pplus-custom-theme="true"] .pbb-sidebar__switch:focus-within,
-html[data-pplus-custom-theme="true"] .pbb-sidebar__switch .pbb-hamburger:hover,
-html[data-pplus-custom-theme="true"] .pbb-sidebar__switch .pbb-hamburger:focus-visible,
-html[data-pplus-custom-theme="true"] .pbb-sidebar__switch .pbb-hamburger:active {
-  background-color: color-mix(in srgb, var(--pplus-accent, #027390) 82%, black) !important;
+html[data-pplus-custom-theme="true"] .pbb-sidebar__switch button.pbb-hamburger[title="Zijbalk verplaatsen"],
+html[data-pplus-custom-theme="true"] .pbb-sidebar__switch button.pbb-hamburger[title="Zijbalk verplaatsen"]:hover,
+html[data-pplus-custom-theme="true"] .pbb-sidebar__switch button.pbb-hamburger[title="Zijbalk verplaatsen"]:focus,
+html[data-pplus-custom-theme="true"] .pbb-sidebar__switch button.pbb-hamburger[title="Zijbalk verplaatsen"]:focus-visible,
+html[data-pplus-custom-theme="true"] .pbb-sidebar__switch button.pbb-hamburger[title="Zijbalk verplaatsen"]:active {
+  background: var(--pplus-accent, #027390) !important;
+  color: var(--pplus-contrast-color, #ffffff) !important;
+  box-shadow: inset 0 0 0 2px var(--pplus-contrast-color, #ffffff) !important;
+}
+
+html[data-pplus-custom-theme="true"] .pbb-sidebar__switch button.pbb-hamburger[title="Zijbalk verplaatsen"] span,
+html[data-pplus-custom-theme="true"] .pbb-sidebar__switch button.pbb-hamburger[title="Zijbalk verplaatsen"] span::before,
+html[data-pplus-custom-theme="true"] .pbb-sidebar__switch button.pbb-hamburger[title="Zijbalk verplaatsen"] span::after {
+  background: var(--pplus-contrast-color, #ffffff) !important;
+}
+
+html[data-pplus-custom-theme="true"] .pbb-sidebar__switch button.pbb-hamburger.is-active span {
+  background: none !important;
+}
+
+html[data-pplus-custom-theme="true"] .pbb-sidebar__button:not(.pbb-sidebar__button--active) {
+  color: var(--pplus-contrast-color, #ffffff) !important;
+}
+
+html[data-pplus-custom-theme="true"] .pbb-sidebar__button:not(.pbb-sidebar__button--active):enabled:hover,
+html[data-pplus-custom-theme="true"] .pbb-sidebar__button:not(.pbb-sidebar__button--active):enabled:focus-visible,
+html[data-pplus-custom-theme="true"] .pbb-sidebar__button:not(.pbb-sidebar__button--active):enabled:active {
+  background: var(--pplus-accent, #027390) !important;
+  color: var(--pplus-contrast-color, #ffffff) !important;
+  box-shadow: inset 0 0 0 2px var(--pplus-contrast-color, #ffffff) !important;
+}
+
+html[data-pplus-custom-theme="true"] .pbb-sidebar__button--active,
+html[data-pplus-custom-theme="true"] .pbb-sidebar__button--active:enabled:hover,
+html[data-pplus-custom-theme="true"] .pbb-sidebar__button--active:enabled:focus-visible,
+html[data-pplus-custom-theme="true"] .pbb-sidebar__button--active:enabled:active {
+  background: var(--pplus-accent, #027390) !important;
+  color: var(--pplus-contrast-color, #ffffff) !important;
+  box-shadow: inset 0 0 0 2px var(--pplus-contrast-color, #ffffff) !important;
 }
