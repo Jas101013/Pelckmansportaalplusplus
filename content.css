@@ -58,3 +58,29 @@ section[data-pplus-reordering="true"] article {
   cursor: not-allowed;
   opacity: 0.4;
 }
+
+main[data-pplus-layout="small-grid"] .modules-container {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: 0.75rem;
+}
+
+main[data-pplus-layout="small-grid"] .modules-container > .module {
+  min-width: 0;
+  max-width: none;
+}
+
+main[data-pplus-layout="list"] .modules-container {
+  display: flex !important;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+main[data-pplus-layout="list"] .modules-container > .module {
+  width: 100%;
+  max-width: none;
+}
+
+main[data-pplus-layout="list"] .modules-container article {
+  min-height: 4.5rem;
+}

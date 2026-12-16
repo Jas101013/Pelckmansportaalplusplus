@@ -1,8 +1,11 @@
 (() => {
   const STORAGE_KEY = "pelckmans-portaal-plus-plus:pinned-method-order";
+  const LAYOUT_STORAGE_KEY = "pelckmans-portaal-plus-plus:home-layout";
   const PINNED_HEADING = "Gepinde lesmethodes";
+  const LAYOUTS = new Set(["big-grid", "small-grid", "list"]);
   let savedOrder = [];
   let storageReady = false;
+  let savedLayout = "big-grid";
   let refreshTimer;
 
   function findPinnedSection() {
@@ -113,6 +116,11 @@
   }
 
   function refresh() {
+    const main = document.querySelector("main");
+    if (main) {
+      main.dataset.pplusLayout = LAYOUTS.has(savedLayout) ? savedLayout : "big-grid";
+    }
+
     const section = findPinnedSection();
     if (!section) return;
 
@@ -178,11 +186,27 @@
   });
 
   chrome.storage.onChanged.addListener((changes, areaName) => {
-    if (areaName !== "local" || !changes[STORAGE_KEY]) return;
-    const nextOrder = changes[STORAGE_KEY].newValue;
-    savedOrder = Array.isArray(nextOrder)
-      ? nextOrder.filter((key) => typeof key === "string")
-      : [];
+    if (areaName !== "local") return;
+    if (changes[STORAGE_KEY]) {
+      const nextOrder = changes[STORAGE_KEY].newValue;
+      savedOrder = Array.isArray(nextOrder)
+        ? nextOrder.filter((key) => typeof key === "string")
+        : [];
+    }
+    if (changes[LAYOUT_STORAGE_KEY]) {
+      const nextLayout = changes[LAYOUT_STORAGE_KEY].newValue;
+      savedLayout = LAYOUTS.has(nextLayout) ? nextLayout : "big-grid";
+    }
+    scheduleRefresh();
+  });
+
+  chrome.storage.local.get(LAYOUT_STORAGE_KEY, (result) => {
+    if (chrome.runtime.lastError) {
+      console.error("Pelckmans Portaal++ kon de startschermindeling niet laden:", chrome.runtime.lastError.message);
+    } else {
+      const layout = result[LAYOUT_STORAGE_KEY];
+      savedLayout = LAYOUTS.has(layout) ? layout : "big-grid";
+    }
     scheduleRefresh();
   });
 
