@@ -2,7 +2,6 @@
   const ACCENT_STORAGE_KEY = "pelckmans-portaal-plus-plus:accent-color";
   const CONTRAST_COLOR_STORAGE_KEY = "pelckmans-portaal-plus-plus:contrast-color";
   const CONTRAST_COLORS = new Set(["auto", "black", "white"]);
-  const MIN_CONTRAST_RATIO = 4.5;
   let savedAccentColor = null;
   let savedContrastColor = "auto";
 
@@ -22,12 +21,13 @@
     const luminance = getLuminance(color);
     const whiteContrast = 1.05 / (luminance + 0.05);
     const blackContrast = (luminance + 0.05) / 0.05;
-    if (preference === "black" && blackContrast >= MIN_CONTRAST_RATIO) return "#000000";
-    if (preference === "white" && whiteContrast >= MIN_CONTRAST_RATIO) return "#ffffff";
+    if (preference === "black") return luminance < 0.02 ? "#ffffff" : "#000000";
+    if (preference === "white") return luminance > 0.98 ? "#000000" : "#ffffff";
     return whiteContrast >= blackContrast ? "#ffffff" : "#000000";
   }
 
-  function getMenuForegroundColor(color) {
+  function getMenuForegroundColor(color, preference) {
+    if (preference === "black") return "#000000";
     return getLuminance(color) > 0.98 ? "#000000" : color;
   }
 
@@ -36,7 +36,10 @@
     if (/^#[0-9a-f]{6}$/i.test(savedAccentColor || "")) {
       root.style.setProperty("--pplus-accent", savedAccentColor);
       root.style.setProperty("--pplus-contrast-color", getContrastColor(savedAccentColor, savedContrastColor));
-      root.style.setProperty("--pplus-menu-foreground", getMenuForegroundColor(savedAccentColor));
+      root.style.setProperty(
+        "--pplus-menu-foreground",
+        getMenuForegroundColor(savedAccentColor, savedContrastColor)
+      );
       root.dataset.pplusCustomTheme = "true";
     } else {
       root.style.removeProperty("--pplus-accent");
