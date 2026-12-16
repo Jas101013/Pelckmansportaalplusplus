@@ -11,8 +11,10 @@ geen gegevens in je Pelckmans-account.
   standaardindeling), **Klein raster** en **Lijst**.
 - Schakel **Volgorde aanpassen** in bij **Gepinde lesmethodes** of
   **Actieve lesmethodes** en verplaats kaarten met de pijltjes.
-- Open het tandwiel rechtsboven om de donkerblauwe themakleur te wijzigen of
-  de oorspronkelijke kleur te herstellen.
+- Kies de startschermindeling en open de thema-instellingen naast **Profiel**
+  in de bovenste navigatiebalk.
+- Pas daar de donkerblauwe kleur van Pelckmans én Portaal++ aan, of herstel
+  de oorspronkelijke Pelckmans-kleur.
 - Bekijk of wis opgeslagen volgordes via het extensiemenu.
 
 ## Installeren in Chrome
