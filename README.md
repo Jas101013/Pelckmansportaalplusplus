@@ -50,9 +50,9 @@ laadt, haal dan de nieuwste wijzigingen op in die map en klik op **Opnieuw laden
 De GitHub Action maakt dan `Pelckmans-Portaal-Plus-Plus-<version>.zip` en voegt
 die toe aan de release. De tag moet overeenkomen met de versie in `manifest.json`.
 
-## Eigen logo toevoegen
+## Eigen logo
 
-Plaats je PNG-logo's in de map `icons` met de namen `icon16.png`,
-`icon48.png` en `icon128.png`. Voeg daarna de bijbehorende paden toe aan het
-veld `icons` in `manifest.json`. Zonder deze bestanden werkt de extensie ook;
-Chrome toont dan het standaardpictogram.
+Plaats je PNG-logo's in de map `icons` als `icon16.png`, `icon48.png` en
+`icon128.png` (respectievelijk 16, 48 en 128 pixels). Deze paden zijn al
+gekoppeld in `manifest.json`. Herlaad daarna de extensie via
+`chrome://extensions`.
