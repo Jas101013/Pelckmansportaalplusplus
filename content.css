@@ -309,6 +309,40 @@ main[data-pplus-layout="list"] .modules-container > .module {
   max-width: none;
 }
 
-main[data-pplus-layout="list"] .modules-container article {
-  min-height: 4.5rem;
+main[data-pplus-layout="list"] .modules-container article > a > div:first-child {
+  display: flex;
+  min-height: 5.5rem;
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+}
+
+main[data-pplus-layout="list"] .modules-container article > a > div:first-child > div:first-child {
+  display: flex;
+  width: 3.5rem;
+  height: 4.5rem;
+  flex: 0 0 3.5rem;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+main[data-pplus-layout="list"] .modules-container article > a > div:first-child > div:first-child > div:first-child {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+main[data-pplus-layout="list"] .modules-container article > a > div:first-child > div:first-child img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+main[data-pplus-layout="list"] .modules-container article > a > div:first-child > div:nth-child(2) {
+  min-width: 0;
+  flex: 1;
 }
