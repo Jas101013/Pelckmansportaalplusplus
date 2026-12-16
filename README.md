@@ -32,6 +32,24 @@ geen gegevens in je Pelckmans-account.
 3. Kies **Uitgepakte extensie laden** en selecteer deze projectmap.
 4. Open of vernieuw Pelckmans Portaal.
 
+## Bijwerken via GitHub
+
+Updates via GitHub zijn handmatig: Chrome haalt GitHub-releases niet automatisch
+op. Download bij **Releases** de nieuwste ZIP, pak die uit over de map die in
+Chrome als uitgepakte extensie is geladen en klik daarna op **Opnieuw laden**
+bij `chrome://extensions`. Als je de extensie rechtstreeks vanuit een Git-map
+laadt, haal dan de nieuwste wijzigingen op in die map en klik op **Opnieuw laden**.
+
+## Een release publiceren
+
+1. Verhoog `version` in `manifest.json` en voeg de wijziging samen naar `main`.
+2. Kies in GitHub **Releases** > **Draft a new release**.
+3. Maak een tag `v<version>` aan, bijvoorbeeld `v1.0.1`, met `main` als doel en
+   publiceer de release.
+
+De GitHub Action maakt dan `Pelckmans-Portaal-Plus-Plus-<version>.zip` en voegt
+die toe aan de release. De tag moet overeenkomen met de versie in `manifest.json`.
+
 ## Eigen logo toevoegen
 
 Plaats je PNG-logo's in de map `icons` met de namen `icon16.png`,
