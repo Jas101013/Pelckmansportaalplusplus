@@ -27,15 +27,21 @@
     return whiteContrast >= blackContrast ? "#ffffff" : "#000000";
   }
 
+  function getMenuForegroundColor(color) {
+    return getLuminance(color) > 0.98 ? "#000000" : color;
+  }
+
   function applyTheme() {
     const root = document.documentElement;
     if (/^#[0-9a-f]{6}$/i.test(savedAccentColor || "")) {
       root.style.setProperty("--pplus-accent", savedAccentColor);
       root.style.setProperty("--pplus-contrast-color", getContrastColor(savedAccentColor, savedContrastColor));
+      root.style.setProperty("--pplus-menu-foreground", getMenuForegroundColor(savedAccentColor));
       root.dataset.pplusCustomTheme = "true";
     } else {
       root.style.removeProperty("--pplus-accent");
       root.style.removeProperty("--pplus-contrast-color");
+      root.style.removeProperty("--pplus-menu-foreground");
       delete root.dataset.pplusCustomTheme;
     }
   }
