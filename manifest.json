@@ -4,7 +4,10 @@
   "version": "1.0.0",
   "description": "Pas de indeling en themakleur aan en orden je lesmethodes op Pelckmans Portaal.",
   "permissions": ["storage"],
-  "host_permissions": ["https://www.pelckmansportaal.be/*"],
+  "host_permissions": [
+    "https://www.pelckmansportaal.be/*",
+    "https://digiboek.pelckmansportaal.be/*"
+  ],
   "action": {
     "default_title": "Pelckmans Portaal++",
     "default_popup": "popup.html"
@@ -13,7 +16,13 @@
     {
       "matches": ["https://www.pelckmansportaal.be/*"],
       "js": ["content.js"],
-      "css": ["content.css"],
+      "css": ["content.css", "theme.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://digiboek.pelckmansportaal.be/*"],
+      "js": ["theme.js"],
+      "css": ["theme.css"],
       "run_at": "document_idle"
     }
   ]
