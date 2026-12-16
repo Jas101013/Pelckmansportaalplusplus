@@ -76,3 +76,29 @@ html[data-pplus-custom-theme="true"] .pbb-sidebar__button--active:enabled:active
   color: var(--pplus-contrast-color, #ffffff) !important;
   box-shadow: inset 0 0 0 2px var(--pplus-contrast-color, #ffffff) !important;
 }
+
+html[data-pplus-custom-theme="true"] .pbb-sidebar__menu .pbb-sidebar__button {
+  background-color: transparent !important;
+  color: var(--pplus-menu-foreground, var(--pplus-accent, #027390)) !important;
+}
+
+html[data-pplus-custom-theme="true"] .pbb-sidebar__menu .pbb-sidebar__button:enabled:hover,
+html[data-pplus-custom-theme="true"] .pbb-sidebar__menu .pbb-sidebar__button:enabled:focus-visible,
+html[data-pplus-custom-theme="true"] .pbb-sidebar__menu .pbb-sidebar__button:enabled:active {
+  background-color: color-mix(in srgb, var(--pplus-accent, #027390) 14%, white) !important;
+  color: var(--pplus-menu-foreground, var(--pplus-accent, #027390)) !important;
+  box-shadow: inset 0 0 0 1px var(--pplus-menu-foreground, var(--pplus-accent, #027390)) !important;
+}
+
+html[data-pplus-custom-theme="true"] .pbb-sidebar__menu .pbb-sidebar__button--active,
+html[data-pplus-custom-theme="true"] .pbb-sidebar__menu .pbb-sidebar__button--active:enabled:hover,
+html[data-pplus-custom-theme="true"] .pbb-sidebar__menu .pbb-sidebar__button--active:enabled:focus-visible,
+html[data-pplus-custom-theme="true"] .pbb-sidebar__menu .pbb-sidebar__button--active:enabled:active {
+  background-color: color-mix(in srgb, var(--pplus-accent, #027390) 22%, white) !important;
+  color: var(--pplus-menu-foreground, var(--pplus-accent, #027390)) !important;
+  box-shadow: inset 0 0 0 1px var(--pplus-menu-foreground, var(--pplus-accent, #027390)) !important;
+}
+
+html[data-pplus-custom-theme="true"] .pbb-sidebar__menu .pbb-sidebar__button--active .indicator {
+  border-color: var(--pplus-menu-foreground, var(--pplus-accent, #027390)) !important;
+}
