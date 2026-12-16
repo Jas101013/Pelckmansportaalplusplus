@@ -23,7 +23,6 @@ geen gegevens in je Pelckmans-account.
 - In witte tekenmenu's gebruiken gewone pictogrammen de accentkleur; bij
   selectie en hover wordt de gekozen contrastkleur op de accentachtergrond
   gebruikt.
-- Bekijk of wis opgeslagen volgordes via het extensiemenu.
 
 ## Installeren in Chrome
 
