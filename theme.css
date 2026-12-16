@@ -19,3 +19,7 @@ html[data-pplus-custom-theme="true"] * {
   --navigation-color-bg-default: var(--pplus-accent, #027390) !important;
   --super-module-primary-color: var(--pplus-accent, #027390) !important;
 }
+
+html[data-pplus-custom-theme="true"] .pbb-sidebar {
+  background-color: var(--pplus-accent, #027390) !important;
+}

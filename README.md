@@ -13,8 +13,8 @@ geen gegevens in je Pelckmans-account.
   **Actieve lesmethodes** en verplaats kaarten met de pijltjes.
 - Open **Instellingen** naast **Profiel** in de bovenste navigatiebalk voor
   alle weergave- en themaopties.
-- Kies daar de startschermindeling, pas de donkerblauwe kleur van Pelckmans,
-  Portaal++ en de digiboeken aan, of herstel de oorspronkelijke kleur.
+- Kies daar de startschermindeling en pas de donkerblauwe kleur van Pelckmans,
+  Portaal++ en de digiboekzijbalk aan, of herstel de oorspronkelijke kleur.
 - Bekijk of wis opgeslagen volgordes via het extensiemenu.
 
 ## Installeren in Chrome
