@@ -1,3 +1,137 @@
+html[data-pplus-custom-theme="true"],
+html[data-pplus-custom-theme="true"] * {
+  --dark-blue: var(--pplus-accent, #17365d) !important;
+}
+
+.pplus-settings {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 2147483000;
+  color: #242033;
+  font: 14px/1.45 system-ui, sans-serif;
+}
+
+.pplus-settings-toggle {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid #d8dce3;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--pplus-accent, #17365d);
+  cursor: pointer;
+  box-shadow: 0 2px 9px rgb(25 35 50 / 18%);
+}
+
+.pplus-settings-toggle:hover,
+.pplus-settings-toggle:focus-visible,
+.pplus-settings-toggle[aria-expanded="true"] {
+  border-color: var(--pplus-accent, #17365d);
+  background: #f5f7fa;
+}
+
+.pplus-settings-toggle svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.pplus-settings-panel {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  right: 0;
+  width: min(17rem, calc(100vw - 2rem));
+  padding: 1rem;
+  border: 1px solid #e0e3e9;
+  border-radius: 0.85rem;
+  background: #fff;
+  box-shadow: 0 8px 28px rgb(25 35 50 / 20%);
+}
+
+.pplus-settings-panel[hidden] {
+  display: none;
+}
+
+.pplus-settings-panel h2 {
+  margin: 0;
+  color: #202b3b;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.pplus-settings-panel p {
+  margin: 0.35rem 0 0.8rem;
+  color: #555f6e;
+  font-size: 0.82rem;
+}
+
+.pplus-color-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: #263445;
+  font-weight: 600;
+}
+
+.pplus-color-input {
+  width: 2.5rem;
+  height: 2rem;
+  padding: 0.15rem;
+  border: 1px solid #cbd2dc;
+  border-radius: 0.45rem;
+  background: #fff;
+  cursor: pointer;
+}
+
+.pplus-reset-color {
+  display: block;
+  margin-top: 0.75rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--pplus-accent, #17365d);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.82rem;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.pplus-reset-color:hover,
+.pplus-reset-color:focus-visible {
+  color: color-mix(in srgb, var(--pplus-accent, #17365d) 70%, black);
+}
+
+.pplus-color-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.8rem;
+}
+
+.pplus-color-swatch {
+  width: 1.8rem;
+  height: 1.8rem;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  outline: 1px solid #cbd2dc;
+  background: var(--pplus-swatch-color);
+  cursor: pointer;
+}
+
+.pplus-color-swatch[aria-pressed="true"] {
+  outline: 2px solid var(--pplus-accent, #17365d);
+  outline-offset: 2px;
+}
+
 .pplus-layout-toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -40,24 +174,24 @@
 }
 
 .pplus-layout-button[aria-pressed="true"] {
-  border-color: #6247d8;
-  background: #f2efff;
-  color: #4e34bc;
-  box-shadow: 0 0 0 1px #6247d8;
+  border-color: var(--pplus-accent, #17365d);
+  background: color-mix(in srgb, var(--pplus-accent, #17365d) 10%, white);
+  color: var(--pplus-accent, #17365d);
+  box-shadow: 0 0 0 1px var(--pplus-accent, #17365d);
 }
 
 .pplus-layout-button:hover,
 .pplus-layout-button:focus-visible {
-  border-color: #8d78e4;
+  border-color: color-mix(in srgb, var(--pplus-accent, #17365d) 60%, white);
 }
 
 .pplus-order-toggle {
   margin-inline-start: 0.75rem;
   padding: 0.45rem 0.8rem;
-  border: 1px solid #6d4aff;
+  border: 1px solid var(--pplus-accent, #17365d);
   border-radius: 999px;
   background: #fff;
-  color: #5738d6;
+  color: var(--pplus-accent, #17365d);
   cursor: pointer;
   font: inherit;
   font-size: 0.875rem;
@@ -66,7 +200,7 @@
 
 .pplus-order-toggle:hover,
 .pplus-order-toggle:focus-visible {
-  background: #f2efff;
+  background: color-mix(in srgb, var(--pplus-accent, #17365d) 10%, white);
 }
 
 .pplus-order-controls {
@@ -92,10 +226,10 @@ section[data-pplus-reordering="true"] article {
   height: 2.25rem;
   padding: 0;
   place-items: center;
-  border: 1px solid #d5ccff;
+  border: 1px solid color-mix(in srgb, var(--pplus-accent, #17365d) 25%, white);
   border-radius: 0.5rem;
   background: #fff;
-  color: #4226b8;
+  color: var(--pplus-accent, #17365d);
   cursor: pointer;
   font: inherit;
   font-weight: 700;
@@ -104,7 +238,7 @@ section[data-pplus-reordering="true"] article {
 
 .pplus-order-button:hover:not(:disabled),
 .pplus-order-button:focus-visible {
-  background: #f2efff;
+  background: color-mix(in srgb, var(--pplus-accent, #17365d) 10%, white);
 }
 
 .pplus-order-button:disabled {

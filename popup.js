@@ -9,7 +9,7 @@
       if (chrome.runtime.lastError) {
         status.textContent = "Opgeslagen volgorde kon niet worden geladen.";
         resetButton.disabled = true;
-        console.error("Pelckmans Portaal++ could not load the saved order:", chrome.runtime.lastError.message);
+        console.error("Pelckmans Portaal++ kon de opgeslagen volgorde niet laden:", chrome.runtime.lastError.message);
         return;
       }
 
@@ -28,7 +28,7 @@
     chrome.storage.local.remove([STORAGE_KEY, ACTIVE_STORAGE_KEY], () => {
       if (chrome.runtime.lastError) {
         status.textContent = "De opgeslagen volgorde kon niet worden gewist.";
-        console.error("Pelckmans Portaal++ could not reset the saved order:", chrome.runtime.lastError.message);
+        console.error("Pelckmans Portaal++ kon de opgeslagen volgorde niet wissen:", chrome.runtime.lastError.message);
         showSavedOrder();
         return;
       }

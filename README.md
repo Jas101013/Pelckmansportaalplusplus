@@ -11,6 +11,8 @@ geen gegevens in je Pelckmans-account.
   standaardindeling), **Klein raster** en **Lijst**.
 - Schakel **Volgorde aanpassen** in bij **Gepinde lesmethodes** of
   **Actieve lesmethodes** en verplaats kaarten met de pijltjes.
+- Open het tandwiel rechtsboven om de donkerblauwe themakleur te wijzigen of
+  de oorspronkelijke kleur te herstellen.
 - Bekijk of wis opgeslagen volgordes via het extensiemenu.
 
 ## Installeren in Chrome
