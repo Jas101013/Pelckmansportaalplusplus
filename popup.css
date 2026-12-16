@@ -32,6 +32,64 @@ h1 {
   color: #514d60;
 }
 
+.section-description {
+  margin: 0.3rem 0 0.75rem;
+  color: #686476;
+  font-size: 0.8rem;
+}
+
+.layout-section {
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.layout-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.layout-option {
+  display: flex;
+  min-height: 4.5rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.4rem 0.2rem;
+  border: 1px solid #e0dbea;
+  border-radius: 0.6rem;
+  background: #fff;
+  color: #514d60;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.72rem;
+}
+
+.layout-option svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.layout-option[aria-pressed="true"] {
+  border-color: #6247d8;
+  background: #f2efff;
+  color: #4e34bc;
+  box-shadow: 0 0 0 1px #6247d8;
+}
+
+.layout-option:hover,
+.layout-option:focus-visible {
+  border-color: #8d78e4;
+}
+
 .open-link,
 #reset-order {
   display: block;
