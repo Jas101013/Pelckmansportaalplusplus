@@ -91,8 +91,8 @@
         controls = document.createElement("div");
         controls.className = "pplus-order-controls";
         controls.append(
-          createButton(`${title} omhoog verplaatsen`, "up", "pplus-order-button", "Omhoog"),
-          createButton(`${title} omlaag verplaatsen`, "down", "pplus-order-button", "Omlaag")
+          createButton(`${title} omhoog verplaatsen`, "up", "pplus-order-button", "←"),
+          createButton(`${title} omlaag verplaatsen`, "down", "pplus-order-button", "→")
         );
         card.append(controls);
       }
