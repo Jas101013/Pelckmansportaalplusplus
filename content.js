@@ -6,6 +6,71 @@
     return `#${rgb.slice(1, 4).map((value) => Number(value).toString(16).padStart(2, "0")).join("")}`;
   }
 
+  function isDigibookUrl(href) {
+    try {
+      const url = new URL(href, window.location.href);
+      return url.protocol === "https:" && url.hostname === "digiboek.pelckmansportaal.be";
+    } catch {
+      return false;
+    }
+  }
+
+  function getContentsLink(cardList) {
+    return Array.from(cardList.querySelectorAll("a[href]")).find((link) => {
+      const url = new URL(link.href, window.location.href);
+      return url.origin === window.location.origin && url.pathname.split("/").includes("leerinhoud");
+    });
+  }
+
+  function getDigibookLink(cardList, cardLink) {
+    const links = Array.from(document.querySelectorAll("a[href]")).filter(
+      (link) => !cardList.contains(link) && isDigibookUrl(link.href)
+    );
+    const cardTitle = cardLink.querySelector("h4")?.textContent.trim().toLowerCase();
+    if (cardTitle) {
+      const matchingLink = links.find((link) => {
+        const label = link.textContent.trim().toLowerCase();
+        return label && (label.includes(cardTitle) || cardTitle.includes(label));
+      });
+      if (matchingLink) return matchingLink;
+    }
+    return links.length === 1 ? links[0] : null;
+  }
+
+  function getDigibookControl(cardList) {
+    const icon = Array.from(document.querySelectorAll('[data-testid="digibook-icon"]')).find(
+      (element) => !cardList.contains(element) && !element.closest(".szh-menu, [role='menu']")
+    );
+    return icon?.closest("a, button") ?? null;
+  }
+
+  function handleBookNavigation(event) {
+    if (!(event.target instanceof Element)) return;
+    const cardList = document.querySelector(".sub-module-selector__card-list");
+    if (!cardList) return;
+
+    const cardLink = event.target.closest(".sub-module-selector__card-list a[href]");
+    if (cardLink && !isDigibookUrl(cardLink.href)) {
+      const digibookLink = getDigibookLink(cardList, cardLink);
+      if (!digibookLink) return;
+
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      window.open(digibookLink.href, "_blank", "noopener,noreferrer");
+      return;
+    }
+
+    const digibookControl = getDigibookControl(cardList);
+    if (!digibookControl?.contains(event.target)) return;
+
+    const contentsLink = getContentsLink(cardList);
+    if (!contentsLink) return;
+
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    window.location.assign(contentsLink.href);
+  }
+
   const PINNED_STORAGE_KEY = "pelckmans-portaal-plus-plus:pinned-method-order";
   const ACTIVE_STORAGE_KEY = "pelckmans-portaal-plus-plus:active-method-order";
   const LAYOUT_STORAGE_KEY = "pelckmans-portaal-plus-plus:home-layout";
@@ -443,6 +508,8 @@
     window.clearTimeout(refreshTimer);
     refreshTimer = window.setTimeout(refresh, 80);
   }
+
+  document.addEventListener("click", handleBookNavigation, true);
 
   document.addEventListener("click", (event) => {
     if (!(event.target instanceof Element)) return;

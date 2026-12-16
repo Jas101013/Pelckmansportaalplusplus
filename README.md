@@ -11,6 +11,8 @@ geen gegevens in je Pelckmans-account.
   standaardindeling), **Klein raster** en **Lijst**.
 - Schakel **Volgorde aanpassen** in bij **Gepinde lesmethodes** of
   **Actieve lesmethodes** en verplaats kaarten met de pijltjes.
+- Open een digiboek rechtstreeks via de boekkaart op de methodepagina; de knop
+  **Digiboek** opent daar de inhoudstafel.
 - Open **Instellingen** naast **Profiel** in de bovenste navigatiebalk voor
   alle weergave- en themaopties.
 - Kies daar de startschermindeling en pas de donkerblauwe kleur van Pelckmans,
@@ -18,8 +20,9 @@ geen gegevens in je Pelckmans-account.
 - Kies voor de tekst en pictogrammen op de digiboekzijbalk automatisch de
   contrasterende kleur, of stel handmatig zwart of wit in. Een handmatige keuze
   wordt alleen aangepast als die wegvalt tegen de achtergrond.
-- In de witte tekenmenu's blijven pictogrammen zichtbaar in de gekozen
-  accentkleur.
+- In witte tekenmenu's gebruiken gewone pictogrammen de accentkleur; bij
+  selectie en hover wordt de gekozen contrastkleur op de accentachtergrond
+  gebruikt.
 - Bekijk of wis opgeslagen volgordes via het extensiemenu.
 
 ## Installeren in Chrome
