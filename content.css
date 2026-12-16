@@ -107,6 +107,26 @@
   cursor: pointer;
 }
 
+.pplus-contrast-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  color: var(--color-text-primary, #263238);
+  font-weight: 600;
+}
+
+.pplus-contrast-select {
+  max-width: 12rem;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--color-border-subtle, #cbd2dc);
+  border-radius: 0.3rem;
+  background: var(--color-bg-primary, #fff);
+  color: var(--color-text-primary, #263238);
+  font: inherit;
+}
+
 .pplus-reset-color {
   display: block;
   margin-top: 0.75rem;

@@ -10,11 +10,13 @@
   const ACTIVE_STORAGE_KEY = "pelckmans-portaal-plus-plus:active-method-order";
   const LAYOUT_STORAGE_KEY = "pelckmans-portaal-plus-plus:home-layout";
   const ACCENT_STORAGE_KEY = "pelckmans-portaal-plus-plus:accent-color";
+  const CONTRAST_COLOR_STORAGE_KEY = "pelckmans-portaal-plus-plus:contrast-color";
   const SECTION_STORAGE_KEYS = new Map([
     ["Gepinde lesmethodes", PINNED_STORAGE_KEY],
     ["Actieve lesmethodes", ACTIVE_STORAGE_KEY]
   ]);
   const LAYOUTS = new Set(["big-grid", "small-grid", "list"]);
+  const CONTRAST_COLORS = new Set(["auto", "black", "white"]);
   const DEFAULT_ACCENT_COLOR =
     normalizeColor(getComputedStyle(document.documentElement).getPropertyValue("--color-teal-blue-600")) ||
     "#027390";
@@ -28,6 +30,7 @@
   let storageReady = false;
   let savedLayout = "big-grid";
   let savedAccentColor = null;
+  let savedContrastColor = "auto";
   let refreshTimer;
 
   function getSectionKey(section) {
@@ -261,6 +264,24 @@
     });
   }
 
+  function applyContrastColorPreference(color) {
+    savedContrastColor = CONTRAST_COLORS.has(color) ? color : "auto";
+    const contrastSelect = document.querySelector(".pplus-contrast-select");
+    if (contrastSelect && contrastSelect.value !== savedContrastColor) {
+      contrastSelect.value = savedContrastColor;
+    }
+  }
+
+  function saveContrastColor(color) {
+    if (!CONTRAST_COLORS.has(color)) return;
+    applyContrastColorPreference(color);
+    chrome.storage.local.set({ [CONTRAST_COLOR_STORAGE_KEY]: color }, () => {
+      if (chrome.runtime.lastError) {
+        console.error("Pelckmans Portaal++ kon de contrastkleur niet opslaan:", chrome.runtime.lastError.message);
+      }
+    });
+  }
+
   function resetAccentColor() {
     applyAccentColor(null);
     chrome.storage.local.remove(ACCENT_STORAGE_KEY, () => {
@@ -339,6 +360,25 @@
       colorInput.setAttribute("aria-label", "Themakleur kiezen");
       label.append(colorInput);
 
+      const contrastLabel = document.createElement("label");
+      contrastLabel.className = "pplus-contrast-label";
+      contrastLabel.textContent = "Contrastkleur voor de zijbalk";
+      const contrastSelect = document.createElement("select");
+      contrastSelect.className = "pplus-contrast-select";
+      contrastSelect.setAttribute("aria-label", "Contrastkleur voor de zijbalk");
+      [
+        ["auto", "Automatisch (aanbevolen)"],
+        ["black", "Zwart"],
+        ["white", "Wit"]
+      ].forEach(([value, text]) => {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = text;
+        contrastSelect.append(option);
+      });
+      contrastSelect.value = savedContrastColor;
+      contrastLabel.append(contrastSelect);
+
       const resetColor = createButton(
         "Oorspronkelijke Pelckmans-kleur herstellen",
         "reset-color",
@@ -363,7 +403,7 @@
         swatches.append(swatch);
       });
 
-      themeSettings.append(themeTitle, description, label, resetColor, swatches);
+      themeSettings.append(themeTitle, description, label, contrastLabel, resetColor, swatches);
 
       const layoutSettings = document.createElement("div");
       layoutSettings.className = "pplus-setting-group pplus-layout-setting";
@@ -487,6 +527,8 @@
   document.addEventListener("change", (event) => {
     if (event.target.matches?.(".pplus-color-input")) {
       saveAccentColor(event.target.value);
+    } else if (event.target.matches?.(".pplus-contrast-select")) {
+      saveContrastColor(event.target.value);
     }
   });
 
@@ -547,10 +589,13 @@
       const nextColor = changes[ACCENT_STORAGE_KEY].newValue;
       applyAccentColor(nextColor);
     }
+    if (changes[CONTRAST_COLOR_STORAGE_KEY]) {
+      applyContrastColorPreference(changes[CONTRAST_COLOR_STORAGE_KEY].newValue);
+    }
     scheduleRefresh();
   });
 
-  chrome.storage.local.get([LAYOUT_STORAGE_KEY, ACCENT_STORAGE_KEY], (result) => {
+  chrome.storage.local.get([LAYOUT_STORAGE_KEY, ACCENT_STORAGE_KEY, CONTRAST_COLOR_STORAGE_KEY], (result) => {
     if (chrome.runtime.lastError) {
       console.error("Pelckmans Portaal++ kon de thema-instellingen niet laden:", chrome.runtime.lastError.message);
     } else {
@@ -558,6 +603,7 @@
       savedLayout = LAYOUTS.has(layout) ? layout : "big-grid";
       const accentColor = result[ACCENT_STORAGE_KEY];
       applyAccentColor(accentColor);
+      applyContrastColorPreference(result[CONTRAST_COLOR_STORAGE_KEY]);
     }
     scheduleRefresh();
   });
