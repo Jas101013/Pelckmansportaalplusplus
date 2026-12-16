@@ -1,24 +1,3 @@
-html[data-pplus-custom-theme="true"],
-html[data-pplus-custom-theme="true"] * {
-  --dark-blue: var(--pplus-accent, #17365d) !important;
-  --color-teal-blue-50: color-mix(in srgb, var(--pplus-accent, #027390) 5%, white) !important;
-  --color-teal-blue-100: color-mix(in srgb, var(--pplus-accent, #027390) 12%, white) !important;
-  --color-teal-blue-200: color-mix(in srgb, var(--pplus-accent, #027390) 25%, white) !important;
-  --color-teal-blue-300: color-mix(in srgb, var(--pplus-accent, #027390) 40%, white) !important;
-  --color-teal-blue-400: color-mix(in srgb, var(--pplus-accent, #027390) 65%, white) !important;
-  --color-teal-blue-500: color-mix(in srgb, var(--pplus-accent, #027390) 88%, white) !important;
-  --color-teal-blue-600: var(--pplus-accent, #027390) !important;
-  --color-teal-blue-700: color-mix(in srgb, var(--pplus-accent, #027390) 82%, black) !important;
-  --color-teal-blue-800: color-mix(in srgb, var(--pplus-accent, #027390) 65%, black) !important;
-  --color-teal-blue-opacity-500-a40: color-mix(in srgb, var(--pplus-accent, #027390) 40%, transparent) !important;
-  --color-teal-blue-opacity-500-a72: color-mix(in srgb, var(--pplus-accent, #027390) 72%, transparent) !important;
-  --color-blue-900: var(--pplus-accent, #027390) !important;
-  --brand-color-light-bg-primary-bold: var(--pplus-accent, #027390) !important;
-  --mode-color-bg-primary-bold: var(--pplus-accent, #027390) !important;
-  --color-bg-primary-bold: var(--pplus-accent, #027390) !important;
-  --navigation-color-bg-default: var(--pplus-accent, #027390) !important;
-}
-
 .pplus-settings {
   position: relative;
   display: inline-flex;
