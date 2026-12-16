@@ -18,8 +18,9 @@ geen gegevens in je Pelckmans-account.
 - Kies voor de tekst en pictogrammen op de digiboekzijbalk automatisch de
   contrasterende kleur, of stel handmatig zwart of wit in. Een handmatige keuze
   wordt alleen aangepast als die wegvalt tegen de achtergrond.
-- In de witte tekenmenu's blijven pictogrammen zichtbaar in de gekozen
-  accentkleur.
+- In witte tekenmenu's gebruiken gewone pictogrammen de accentkleur; bij
+  selectie en hover wordt de gekozen contrastkleur op de accentachtergrond
+  gebruikt.
 - Bekijk of wis opgeslagen volgordes via het extensiemenu.
 
 ## Installeren in Chrome
