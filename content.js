@@ -30,11 +30,94 @@
     if (cardTitle) {
       const matchingLink = links.find((link) => {
         const label = link.textContent.trim().toLowerCase();
-        return label && (label.includes(cardTitle) || cardTitle.includes(label));
+        return label.includes(cardTitle);
       });
       if (matchingLink) return matchingLink;
     }
-    return links.length === 1 ? links[0] : null;
+    return links.length === 1 && cardList.querySelectorAll("a[href]").length === 1
+      ? links[0]
+      : null;
+  }
+
+  function rememberDigibookNavigation(cardLink) {
+    const pending = {
+      source: window.location.href,
+      target: cardLink.href,
+      title: cardLink.querySelector("h4")?.textContent.trim() || "",
+      expiresAt: Date.now() + 60_000
+    };
+    try {
+      window.sessionStorage.setItem(
+        PENDING_DIGIBOOK_STORAGE_KEY,
+        JSON.stringify(pending)
+      );
+    } catch (error) {
+      console.error("Pelckmans Portaal++ kon de Digiboek-actie niet onthouden:", error);
+    }
+  }
+
+  function maybeOpenPendingDigibook() {
+    const value = window.sessionStorage.getItem(PENDING_DIGIBOOK_STORAGE_KEY);
+    if (!value) return false;
+
+    let pending;
+    try {
+      pending = JSON.parse(value);
+    } catch (error) {
+      window.sessionStorage.removeItem(PENDING_DIGIBOOK_STORAGE_KEY);
+      console.error("Pelckmans Portaal++ kon de opgeslagen Digiboek-actie niet lezen:", error);
+      return false;
+    }
+
+    if (!pending || typeof pending.source !== "string" || typeof pending.target !== "string") {
+      window.sessionStorage.removeItem(PENDING_DIGIBOOK_STORAGE_KEY);
+      return false;
+    }
+
+    let source;
+    let target;
+    try {
+      source = new URL(pending.source);
+      target = new URL(pending.target);
+    } catch (error) {
+      window.sessionStorage.removeItem(PENDING_DIGIBOOK_STORAGE_KEY);
+      console.error("Pelckmans Portaal++ vond een ongeldige opgeslagen boeklink:", error);
+      return false;
+    }
+
+    if (
+      typeof pending.expiresAt !== "number" ||
+      !Number.isFinite(pending.expiresAt) ||
+      pending.expiresAt <= Date.now() ||
+      source.origin !== window.location.origin ||
+      target.origin !== window.location.origin
+    ) {
+      window.sessionStorage.removeItem(PENDING_DIGIBOOK_STORAGE_KEY);
+      return false;
+    }
+
+    const currentPath = window.location.pathname.replace(/\/+$/, "");
+    const sourcePath = source.pathname.replace(/\/+$/, "");
+    const targetPath = target.pathname.replace(/\/+$/, "");
+    if (currentPath === sourcePath) return false;
+    if (currentPath !== targetPath) {
+      window.sessionStorage.removeItem(PENDING_DIGIBOOK_STORAGE_KEY);
+      return false;
+    }
+
+    const links = Array.from(document.querySelectorAll("a[href]")).filter((link) =>
+      isDigibookUrl(link.href)
+    );
+    const title = typeof pending.title === "string" ? pending.title.trim().toLowerCase() : "";
+    const matchingLink = title
+      ? links.find((link) => link.textContent.trim().toLowerCase().includes(title))
+      : null;
+    const digibookLink = matchingLink || (links.length === 1 ? links[0] : null);
+    if (!digibookLink) return false;
+
+    window.sessionStorage.removeItem(PENDING_DIGIBOOK_STORAGE_KEY);
+    window.location.assign(digibookLink.href);
+    return true;
   }
 
   function getDigibookControl(cardList) {
@@ -46,13 +129,17 @@
 
   function handleBookNavigation(event) {
     if (!(event.target instanceof Element)) return;
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const cardList = document.querySelector(".sub-module-selector__card-list");
     if (!cardList) return;
 
     const cardLink = event.target.closest(".sub-module-selector__card-list a[href]");
     if (cardLink && !isDigibookUrl(cardLink.href)) {
       const digibookLink = getDigibookLink(cardList, cardLink);
-      if (!digibookLink) return;
+      if (!digibookLink) {
+        rememberDigibookNavigation(cardLink);
+        return;
+      }
 
       event.preventDefault();
       event.stopImmediatePropagation();
@@ -76,6 +163,7 @@
   const LAYOUT_STORAGE_KEY = "pelckmans-portaal-plus-plus:home-layout";
   const ACCENT_STORAGE_KEY = "pelckmans-portaal-plus-plus:accent-color";
   const CONTRAST_COLOR_STORAGE_KEY = "pelckmans-portaal-plus-plus:contrast-color";
+  const PENDING_DIGIBOOK_STORAGE_KEY = "pelckmans-portaal-plus-plus:pending-digibook";
   const SECTION_STORAGE_KEYS = new Map([
     ["Gepinde lesmethodes", PINNED_STORAGE_KEY],
     ["Actieve lesmethodes", ACTIVE_STORAGE_KEY]
@@ -487,6 +575,7 @@
   function refresh() {
     const main = document.querySelector("main");
     if (!main) return;
+    if (maybeOpenPendingDigibook()) return;
     ensureSettingsPanel();
     ensureLayoutToolbar(main);
 
