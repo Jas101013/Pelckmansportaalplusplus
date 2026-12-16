@@ -20,6 +20,12 @@ html[data-pplus-custom-theme="true"] * {
   --super-module-primary-color: var(--pplus-accent, #027390) !important;
 }
 
-html[data-pplus-custom-theme="true"] .pbb-sidebar {
+html[data-pplus-custom-theme="true"] .pbb-sidebar,
+html[data-pplus-custom-theme="true"] .pbb-sidebar__method,
+html[data-pplus-custom-theme="true"] .pbb-sidebar__divider,
+html[data-pplus-custom-theme="true"] .pbb-sidebar__tools,
+html[data-pplus-custom-theme="true"] .pbb-sidebar__drawer,
+html[data-pplus-custom-theme="true"] .pbb-sidebar__navigation,
+html[data-pplus-custom-theme="true"] .pbb-sidebar__spacer {
   background-color: var(--pplus-accent, #027390) !important;
 }
