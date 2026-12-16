@@ -9,6 +9,14 @@
   font: inherit;
 }
 
+.pplus-home-logo {
+  display: block;
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  object-fit: contain;
+}
+
 .pplus-settings-toggle {
   display: inline-flex;
   min-height: 2.5rem;

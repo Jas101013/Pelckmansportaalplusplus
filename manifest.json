@@ -13,6 +13,12 @@
     "https://www.pelckmansportaal.be/*",
     "https://digiboek.pelckmansportaal.be/*"
   ],
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/icon_full.png"],
+      "matches": ["https://www.pelckmansportaal.be/*"]
+    }
+  ],
   "action": {
     "default_title": "Pelckmans Portaal++",
     "default_icon": {

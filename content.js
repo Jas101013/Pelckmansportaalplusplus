@@ -414,6 +414,20 @@
     return icon;
   }
 
+  function ensureHomeLogo() {
+    if (window.location.pathname.replace(/\/+$/, "") !== "/lesmethodes/dashboard") return;
+
+    const logoLink = document.querySelector('.application-navigation nav a[href="/"]');
+    const logoIcon = logoLink?.querySelector("svg");
+    if (!logoLink || !logoIcon || logoLink.querySelector(".pplus-home-logo")) return;
+
+    const logo = document.createElement("img");
+    logo.className = "pplus-home-logo";
+    logo.src = chrome.runtime.getURL("icons/icon_full.png");
+    logo.alt = "Pelckmans Portaal";
+    logoIcon.replaceWith(logo);
+  }
+
   function ensureSettingsPanel() {
     const navigation = document.querySelector(".application-navigation nav");
     if (!navigation) return;
@@ -532,6 +546,7 @@
     const main = document.querySelector("main");
     if (!main) return;
     if (maybeOpenPendingDigibook()) return;
+    ensureHomeLogo();
     ensureSettingsPanel();
     ensureLayoutToolbar(main);
 

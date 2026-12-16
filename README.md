@@ -55,4 +55,5 @@ die toe aan de release. De tag moet overeenkomen met de versie in `manifest.json
 Plaats je PNG-logo's in de map `icons` als `icon16.png`, `icon48.png` en
 `icon128.png` (respectievelijk 16, 48 en 128 pixels). Deze paden zijn al
 gekoppeld in `manifest.json`. Herlaad daarna de extensie via
-`chrome://extensions`.
+`chrome://extensions`. Het 512×512-bestand `icon_full.png` wordt ook gebruikt
+als logo linksboven op het startscherm van Pelckmans Portaal.
