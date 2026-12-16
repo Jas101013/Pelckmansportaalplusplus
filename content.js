@@ -183,10 +183,10 @@
   }
 
   function ensureLayoutToolbar(main) {
-    const navigation = document.querySelector(".application-navigation nav");
-    if (!navigation) return;
+    const layoutSettings = document.querySelector(".pplus-layout-setting");
+    if (!layoutSettings) return;
 
-    let toolbar = document.querySelector(".pplus-layout-toolbar");
+    let toolbar = layoutSettings.querySelector(".pplus-layout-toolbar");
     if (!toolbar) {
       toolbar = document.createElement("div");
       toolbar.className = "pplus-layout-toolbar";
@@ -213,7 +213,7 @@
       });
 
     }
-    if (toolbar.parentElement !== navigation) navigation.append(toolbar);
+    if (toolbar.parentElement !== layoutSettings) layoutSettings.append(toolbar);
 
     const selectedLayout = LAYOUTS.has(savedLayout) ? savedLayout : "big-grid";
     if (main.dataset.pplusLayout !== selectedLayout) {
@@ -295,28 +295,43 @@
       settings.className = "pplus-settings";
 
       const toggle = createButton(
-        "Thema-instellingen openen",
+        "Instellingen openen",
         "settings",
         "pplus-settings-toggle",
         ""
       );
+      const navItem =
+        navigation.querySelector('[role="menuitem"]:not(.active)') ||
+        navigation.querySelector('[role="menuitem"]');
+      if (navItem) {
+        toggle.classList.add(...Array.from(navItem.classList).filter((name) => name !== "active"));
+      }
+      toggle.classList.add("pplus-nav-button");
+      toggle.setAttribute("role", "menuitem");
       toggle.append(createSettingsIcon());
+      const toggleText = document.createElement("span");
+      toggleText.textContent = "Instellingen";
+      toggle.append(toggleText);
       toggle.setAttribute("aria-expanded", "false");
       toggle.setAttribute("aria-controls", "pplus-settings-panel");
 
       const panel = document.createElement("section");
       panel.className = "pplus-settings-panel";
       panel.id = "pplus-settings-panel";
-      panel.setAttribute("aria-label", "Thema-instellingen");
+      panel.setAttribute("aria-label", "Instellingen");
       panel.hidden = true;
 
       const title = document.createElement("h2");
-      title.textContent = "Thema";
+      title.textContent = "Instellingen";
+      const themeSettings = document.createElement("div");
+      themeSettings.className = "pplus-setting-group";
+      const themeTitle = document.createElement("h3");
+      themeTitle.textContent = "Themakleur";
       const description = document.createElement("p");
       description.textContent = "Pas de donkerblauwe kleur van Pelckmans en Portaal++ aan.";
       const label = document.createElement("label");
       label.className = "pplus-color-label";
-      label.textContent = "Themakleur";
+      label.textContent = "Kies een kleur";
       const colorInput = document.createElement("input");
       colorInput.className = "pplus-color-input";
       colorInput.type = "color";
@@ -348,7 +363,15 @@
         swatches.append(swatch);
       });
 
-      panel.append(title, description, label, resetColor, swatches);
+      themeSettings.append(themeTitle, description, label, resetColor, swatches);
+
+      const layoutSettings = document.createElement("div");
+      layoutSettings.className = "pplus-setting-group pplus-layout-setting";
+      const layoutTitle = document.createElement("h3");
+      layoutTitle.textContent = "Startschermindeling";
+
+      panel.append(title, themeSettings, layoutSettings);
+      layoutSettings.append(layoutTitle);
       settings.append(toggle, panel);
     }
 
@@ -359,8 +382,8 @@
   function refresh() {
     const main = document.querySelector("main");
     if (!main) return;
-    ensureLayoutToolbar(main);
     ensureSettingsPanel();
+    ensureLayoutToolbar(main);
 
     Array.from(main.querySelectorAll("section")).forEach((section) => {
       const storageKey = getSectionKey(section);
@@ -411,7 +434,7 @@
       button.setAttribute("aria-expanded", String(!expanded));
       button.setAttribute(
         "aria-label",
-        expanded ? "Thema-instellingen openen" : "Thema-instellingen sluiten"
+        expanded ? "Instellingen openen" : "Instellingen sluiten"
       );
       return;
     }
@@ -475,7 +498,7 @@
     if (panel && !panel.hidden) {
       panel.hidden = true;
       toggle.setAttribute("aria-expanded", "false");
-      toggle.setAttribute("aria-label", "Thema-instellingen openen");
+      toggle.setAttribute("aria-label", "Instellingen openen");
     }
   });
 
@@ -487,7 +510,7 @@
     if (!panel || panel.hidden) return;
     panel.hidden = true;
     toggle.setAttribute("aria-expanded", "false");
-    toggle.setAttribute("aria-label", "Thema-instellingen openen");
+    toggle.setAttribute("aria-label", "Instellingen openen");
     toggle.focus();
   });
 

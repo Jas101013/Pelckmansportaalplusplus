@@ -24,35 +24,37 @@ html[data-pplus-custom-theme="true"] * {
   display: inline-flex;
   flex: none;
   align-items: center;
-  margin-inline-start: 0.6rem;
+  margin-inline-start: 0.25rem;
   z-index: 2147483000;
-  color: #242033;
-  font: 14px/1.45 system-ui, sans-serif;
+  color: inherit;
+  font: inherit;
 }
 
 .pplus-settings-toggle {
-  display: grid;
-  width: 2.75rem;
-  height: 2.75rem;
-  place-items: center;
-  border: 1px solid #d8dce3;
-  border-radius: 50%;
-  background: #fff;
-  color: var(--pplus-accent, #17365d);
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.85rem;
+  border: 0;
+  border-radius: 0.3rem;
+  background: transparent;
+  color: inherit;
   cursor: pointer;
-  box-shadow: 0 2px 9px rgb(25 35 50 / 18%);
+  font: inherit;
 }
 
 .pplus-settings-toggle:hover,
 .pplus-settings-toggle:focus-visible,
 .pplus-settings-toggle[aria-expanded="true"] {
-  border-color: var(--pplus-accent, #17365d);
-  background: #f5f7fa;
+  background: color-mix(in srgb, currentColor 12%, transparent);
 }
 
 .pplus-settings-toggle svg {
-  width: 1.35rem;
-  height: 1.35rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: none;
   fill: none;
   stroke: currentColor;
   stroke-linecap: round;
@@ -62,14 +64,20 @@ html[data-pplus-custom-theme="true"] * {
 
 .pplus-settings-panel {
   position: absolute;
-  top: calc(100% + 0.6rem);
+  top: calc(100% + 0.45rem);
   right: 0;
-  width: min(17rem, calc(100vw - 2rem));
-  padding: 1rem;
-  border: 1px solid #e0e3e9;
-  border-radius: 0.85rem;
-  background: #fff;
-  box-shadow: 0 8px 28px rgb(25 35 50 / 20%);
+  width: min(22rem, calc(100vw - 2rem));
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--color-border-subtle, #d8e0e4);
+  border-top: 3px solid var(--pplus-accent, #027390);
+  border-radius: 0.35rem;
+  background: var(--color-bg-primary, #fff);
+  color: var(--color-text-primary, #263238);
+  box-shadow: 0 0.5rem 1.5rem rgb(26 47 55 / 22%);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.45;
 }
 
 .pplus-settings-panel[hidden] {
@@ -77,16 +85,28 @@ html[data-pplus-custom-theme="true"] * {
 }
 
 .pplus-settings-panel h2 {
-  margin: 0;
-  color: #202b3b;
-  font-size: 1rem;
+  margin: 0 0 0.25rem;
+  color: var(--pplus-accent, #027390);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.pplus-setting-group {
+  padding-block: 0.9rem;
+  border-top: 1px solid var(--color-border-subtle, #e1e7ea);
+}
+
+.pplus-setting-group h3 {
+  margin: 0 0 0.4rem;
+  color: var(--color-text-primary, #263238);
+  font-size: 0.95rem;
   font-weight: 700;
 }
 
 .pplus-settings-panel p {
-  margin: 0.35rem 0 0.8rem;
-  color: #555f6e;
-  font-size: 0.82rem;
+  margin: 0 0 0.75rem;
+  color: var(--color-text-secondary, #53636b);
+  font-size: 0.85rem;
 }
 
 .pplus-color-label {
@@ -94,7 +114,7 @@ html[data-pplus-custom-theme="true"] * {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  color: #263445;
+  color: var(--color-text-primary, #263238);
   font-weight: 600;
 }
 
@@ -102,8 +122,8 @@ html[data-pplus-custom-theme="true"] * {
   width: 2.5rem;
   height: 2rem;
   padding: 0.15rem;
-  border: 1px solid #cbd2dc;
-  border-radius: 0.45rem;
+  border: 1px solid var(--color-border-subtle, #cbd2dc);
+  border-radius: 0.3rem;
   background: #fff;
   cursor: pointer;
 }
@@ -131,7 +151,7 @@ html[data-pplus-custom-theme="true"] * {
   display: flex;
   flex-wrap: wrap;
   gap: 0.55rem;
-  margin-top: 0.8rem;
+  margin-top: 0.75rem;
 }
 
 .pplus-color-swatch {
@@ -152,30 +172,32 @@ html[data-pplus-custom-theme="true"] * {
 
 .pplus-layout-toolbar {
   display: flex;
-  flex-wrap: nowrap;
-  align-items: center;
+  flex-wrap: wrap;
+  align-items: stretch;
   gap: 0.4rem;
-  flex: none;
-  margin-inline-start: 0.75rem;
-  color: #514d60;
-  font: 500 0.75rem/1.2 system-ui, sans-serif;
+  color: var(--color-text-secondary, #53636b);
+  font: inherit;
 }
 
 .pplus-layout-label {
-  margin-inline-end: 0.25rem;
+  width: 100%;
+  margin-block-end: 0.2rem;
+  color: var(--color-text-secondary, #53636b);
+  font-size: 0.85rem;
 }
 
 .pplus-layout-button {
   display: inline-flex;
-  min-height: 2rem;
+  min-height: 2.25rem;
+  flex: 1;
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  padding: 0.3rem 0.5rem;
-  border: 1px solid #ded9e9;
-  border-radius: 0.6rem;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid var(--color-border-subtle, #d8e0e4);
+  border-radius: 0.3rem;
   background: #fff;
-  color: #514d60;
+  color: var(--color-text-primary, #263238);
   cursor: pointer;
   font: inherit;
   transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
@@ -194,9 +216,9 @@ html[data-pplus-custom-theme="true"] * {
 
 .pplus-layout-button[aria-pressed="true"] {
   border-color: var(--pplus-accent, #17365d);
-  background: color-mix(in srgb, var(--pplus-accent, #17365d) 10%, white);
+  background: color-mix(in srgb, var(--pplus-accent, #17365d) 8%, white);
   color: var(--pplus-accent, #17365d);
-  box-shadow: 0 0 0 1px var(--pplus-accent, #17365d);
+  box-shadow: inset 0 0 0 1px var(--pplus-accent, #17365d);
 }
 
 .pplus-layout-button:hover,
