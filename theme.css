@@ -29,3 +29,16 @@ html[data-pplus-custom-theme="true"] .pbb-sidebar__navigation,
 html[data-pplus-custom-theme="true"] .pbb-sidebar__spacer {
   background-color: var(--pplus-accent, #027390) !important;
 }
+
+html[data-pplus-custom-theme="true"] .pbb-sidebar__switch,
+html[data-pplus-custom-theme="true"] .pbb-sidebar__switch .pbb-hamburger {
+  background-color: var(--pplus-accent, #027390) !important;
+}
+
+html[data-pplus-custom-theme="true"] .pbb-sidebar__switch:hover,
+html[data-pplus-custom-theme="true"] .pbb-sidebar__switch:focus-within,
+html[data-pplus-custom-theme="true"] .pbb-sidebar__switch .pbb-hamburger:hover,
+html[data-pplus-custom-theme="true"] .pbb-sidebar__switch .pbb-hamburger:focus-visible,
+html[data-pplus-custom-theme="true"] .pbb-sidebar__switch .pbb-hamburger:active {
+  background-color: color-mix(in srgb, var(--pplus-accent, #027390) 82%, black) !important;
+}
