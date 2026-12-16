@@ -16,8 +16,8 @@
   ]);
   const LAYOUTS = new Set(["big-grid", "small-grid", "list"]);
   const DEFAULT_ACCENT_COLOR =
-    normalizeColor(getComputedStyle(document.documentElement).getPropertyValue("--dark-blue")) ||
-    "#17365D";
+    normalizeColor(getComputedStyle(document.documentElement).getPropertyValue("--color-teal-blue-600")) ||
+    "#027390";
   const ACCENT_COLORS = [
     ["Blauw", "#2563EB"],
     ["Turquoise", "#0F766E"],
@@ -183,10 +183,10 @@
   }
 
   function ensureLayoutToolbar(main) {
-    const heading = main.querySelector("h1");
-    if (!heading) return;
+    const navigation = document.querySelector(".application-navigation nav");
+    if (!navigation) return;
 
-    let toolbar = main.querySelector(".pplus-layout-toolbar");
+    let toolbar = document.querySelector(".pplus-layout-toolbar");
     if (!toolbar) {
       toolbar = document.createElement("div");
       toolbar.className = "pplus-layout-toolbar";
@@ -212,8 +212,8 @@
         toolbar.append(button);
       });
 
-      heading.insertAdjacentElement("afterend", toolbar);
     }
+    if (toolbar.parentElement !== navigation) navigation.append(toolbar);
 
     const selectedLayout = LAYOUTS.has(savedLayout) ? savedLayout : "big-grid";
     if (main.dataset.pplusLayout !== selectedLayout) {
@@ -285,69 +285,75 @@
   }
 
   function ensureSettingsPanel() {
-    if (!document.body || document.querySelector(".pplus-settings")) return;
+    const navigation = document.querySelector(".application-navigation nav");
+    if (!navigation) return;
 
-    const settings = document.createElement("div");
-    settings.className = "pplus-settings";
+    let settings = document.querySelector(".pplus-settings");
+    const shouldApplyInitialColor = !settings;
+    if (!settings) {
+      settings = document.createElement("div");
+      settings.className = "pplus-settings";
 
-    const toggle = createButton(
-      "Thema-instellingen openen",
-      "settings",
-      "pplus-settings-toggle",
-      ""
-    );
-    toggle.append(createSettingsIcon());
-    toggle.setAttribute("aria-expanded", "false");
-    toggle.setAttribute("aria-controls", "pplus-settings-panel");
-
-    const panel = document.createElement("section");
-    panel.className = "pplus-settings-panel";
-    panel.id = "pplus-settings-panel";
-    panel.setAttribute("aria-label", "Thema-instellingen");
-    panel.hidden = true;
-
-    const title = document.createElement("h2");
-    title.textContent = "Thema";
-    const description = document.createElement("p");
-    description.textContent = "Kies een andere kleur voor donkerblauwe accenten.";
-    const label = document.createElement("label");
-    label.className = "pplus-color-label";
-    label.textContent = "Themakleur";
-    const colorInput = document.createElement("input");
-    colorInput.className = "pplus-color-input";
-    colorInput.type = "color";
-    colorInput.value = savedAccentColor || DEFAULT_ACCENT_COLOR;
-    colorInput.setAttribute("aria-label", "Themakleur kiezen");
-    label.append(colorInput);
-
-    const resetColor = createButton(
-      "Oorspronkelijke donkerblauwe kleur herstellen",
-      "reset-color",
-      "pplus-reset-color",
-      "Herstel oorspronkelijke kleur"
-    );
-
-    const swatches = document.createElement("div");
-    swatches.className = "pplus-color-swatches";
-    swatches.setAttribute("role", "group");
-    swatches.setAttribute("aria-label", "Voorinstellingen voor themakleur");
-    ACCENT_COLORS.forEach(([name, color]) => {
-      const swatch = createButton(
-        name,
-        "color",
-        "pplus-color-swatch",
+      const toggle = createButton(
+        "Thema-instellingen openen",
+        "settings",
+        "pplus-settings-toggle",
         ""
       );
-      swatch.dataset.color = color;
-      swatch.style.setProperty("--pplus-swatch-color", color);
-      swatch.title = name;
-      swatches.append(swatch);
-    });
+      toggle.append(createSettingsIcon());
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-controls", "pplus-settings-panel");
 
-    panel.append(title, description, label, resetColor, swatches);
-    settings.append(toggle, panel);
-    document.body.append(settings);
-    applyAccentColor(savedAccentColor);
+      const panel = document.createElement("section");
+      panel.className = "pplus-settings-panel";
+      panel.id = "pplus-settings-panel";
+      panel.setAttribute("aria-label", "Thema-instellingen");
+      panel.hidden = true;
+
+      const title = document.createElement("h2");
+      title.textContent = "Thema";
+      const description = document.createElement("p");
+      description.textContent = "Pas de donkerblauwe kleur van Pelckmans en Portaal++ aan.";
+      const label = document.createElement("label");
+      label.className = "pplus-color-label";
+      label.textContent = "Themakleur";
+      const colorInput = document.createElement("input");
+      colorInput.className = "pplus-color-input";
+      colorInput.type = "color";
+      colorInput.value = savedAccentColor || DEFAULT_ACCENT_COLOR;
+      colorInput.setAttribute("aria-label", "Themakleur kiezen");
+      label.append(colorInput);
+
+      const resetColor = createButton(
+        "Oorspronkelijke Pelckmans-kleur herstellen",
+        "reset-color",
+        "pplus-reset-color",
+        "Herstel oorspronkelijke kleur"
+      );
+
+      const swatches = document.createElement("div");
+      swatches.className = "pplus-color-swatches";
+      swatches.setAttribute("role", "group");
+      swatches.setAttribute("aria-label", "Voorinstellingen voor themakleur");
+      ACCENT_COLORS.forEach(([name, color]) => {
+        const swatch = createButton(
+          name,
+          "color",
+          "pplus-color-swatch",
+          ""
+        );
+        swatch.dataset.color = color;
+        swatch.style.setProperty("--pplus-swatch-color", color);
+        swatch.title = name;
+        swatches.append(swatch);
+      });
+
+      panel.append(title, description, label, resetColor, swatches);
+      settings.append(toggle, panel);
+    }
+
+    if (settings.parentElement !== navigation) navigation.append(settings);
+    if (shouldApplyInitialColor) applyAccentColor(savedAccentColor);
   }
 
   function refresh() {

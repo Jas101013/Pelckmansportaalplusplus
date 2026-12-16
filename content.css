@@ -1,12 +1,30 @@
 html[data-pplus-custom-theme="true"],
 html[data-pplus-custom-theme="true"] * {
   --dark-blue: var(--pplus-accent, #17365d) !important;
+  --color-teal-blue-50: color-mix(in srgb, var(--pplus-accent, #027390) 5%, white) !important;
+  --color-teal-blue-100: color-mix(in srgb, var(--pplus-accent, #027390) 12%, white) !important;
+  --color-teal-blue-200: color-mix(in srgb, var(--pplus-accent, #027390) 25%, white) !important;
+  --color-teal-blue-300: color-mix(in srgb, var(--pplus-accent, #027390) 40%, white) !important;
+  --color-teal-blue-400: color-mix(in srgb, var(--pplus-accent, #027390) 65%, white) !important;
+  --color-teal-blue-500: color-mix(in srgb, var(--pplus-accent, #027390) 88%, white) !important;
+  --color-teal-blue-600: var(--pplus-accent, #027390) !important;
+  --color-teal-blue-700: color-mix(in srgb, var(--pplus-accent, #027390) 82%, black) !important;
+  --color-teal-blue-800: color-mix(in srgb, var(--pplus-accent, #027390) 65%, black) !important;
+  --color-teal-blue-opacity-500-a40: color-mix(in srgb, var(--pplus-accent, #027390) 40%, transparent) !important;
+  --color-teal-blue-opacity-500-a72: color-mix(in srgb, var(--pplus-accent, #027390) 72%, transparent) !important;
+  --color-blue-900: var(--pplus-accent, #027390) !important;
+  --brand-color-light-bg-primary-bold: var(--pplus-accent, #027390) !important;
+  --mode-color-bg-primary-bold: var(--pplus-accent, #027390) !important;
+  --color-bg-primary-bold: var(--pplus-accent, #027390) !important;
+  --navigation-color-bg-default: var(--pplus-accent, #027390) !important;
 }
 
 .pplus-settings {
-  position: fixed;
-  top: 1rem;
-  right: 1rem;
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  margin-inline-start: 0.6rem;
   z-index: 2147483000;
   color: #242033;
   font: 14px/1.45 system-ui, sans-serif;
@@ -134,12 +152,13 @@ html[data-pplus-custom-theme="true"] * {
 
 .pplus-layout-toolbar {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 0.4rem;
-  margin-block: 0.75rem 1rem;
+  flex: none;
+  margin-inline-start: 0.75rem;
   color: #514d60;
-  font: 500 0.875rem/1.2 system-ui, sans-serif;
+  font: 500 0.75rem/1.2 system-ui, sans-serif;
 }
 
 .pplus-layout-label {
@@ -148,11 +167,11 @@ html[data-pplus-custom-theme="true"] * {
 
 .pplus-layout-button {
   display: inline-flex;
-  min-height: 2.25rem;
+  min-height: 2rem;
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  padding: 0.35rem 0.65rem;
+  padding: 0.3rem 0.5rem;
   border: 1px solid #ded9e9;
   border-radius: 0.6rem;
   background: #fff;
