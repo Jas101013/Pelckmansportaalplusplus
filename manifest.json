@@ -3,6 +3,11 @@
   "name": "Pelckmans Portaal++",
   "version": "1.0.0",
   "description": "Pas de indeling en themakleur aan en orden je lesmethodes op Pelckmans Portaal.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
   "permissions": ["storage"],
   "host_permissions": [
     "https://www.pelckmansportaal.be/*",
@@ -10,6 +15,10 @@
   ],
   "action": {
     "default_title": "Pelckmans Portaal++",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    },
     "default_popup": "popup.html"
   },
   "content_scripts": [
