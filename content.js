@@ -76,6 +76,45 @@
     return icon?.closest("a, button") ?? null;
   }
 
+  function ensureContentsControl(cardList) {
+    const control = getDigibookControl(cardList);
+    if (!control) return;
+
+    const label = "Inhoudstafelachtig dingen openen";
+    control.setAttribute("aria-label", label);
+    control.setAttribute("title", label);
+
+    const textWalker = document.createTreeWalker(control, NodeFilter.SHOW_TEXT);
+    while (textWalker.nextNode()) {
+      const textNode = textWalker.currentNode;
+      if (/^\s*digiboek(?: openen)?\s*$/i.test(textNode.textContent)) {
+        textNode.textContent = label;
+      }
+    }
+
+    const icon = control.querySelector('[data-testid="digibook-icon"]');
+    if (!icon || icon.dataset.pplusContentsIcon === "true") return;
+
+    const namespace = "http://www.w3.org/2000/svg";
+    const lines = document.createElementNS(namespace, "path");
+    lines.setAttribute("d", "M10 6h9M10 12h9M10 18h9");
+    const bullets = [6, 12, 18].map((y) => {
+      const dot = document.createElementNS(namespace, "circle");
+      dot.setAttribute("cx", "5.5");
+      dot.setAttribute("cy", y);
+      dot.setAttribute("r", "1");
+      return dot;
+    });
+
+    icon.setAttribute("fill", "none");
+    icon.setAttribute("stroke", "currentColor");
+    icon.setAttribute("stroke-width", "1.8");
+    icon.setAttribute("stroke-linecap", "round");
+    icon.setAttribute("stroke-linejoin", "round");
+    icon.dataset.pplusContentsIcon = "true";
+    icon.replaceChildren(lines, ...bullets);
+  }
+
   function handleBookNavigation(event) {
     if (!(event.target instanceof Element)) return;
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -546,6 +585,8 @@
     const main = document.querySelector("main");
     if (!main) return;
     if (maybeOpenPendingDigibook()) return;
+    const cardList = document.querySelector(".sub-module-selector__card-list");
+    if (cardList) ensureContentsControl(cardList);
     ensureHomeLogo();
     ensureSettingsPanel();
     ensureLayoutToolbar(main);
