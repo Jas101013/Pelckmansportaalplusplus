@@ -28,6 +28,22 @@ html[data-pplus-theme-palette="true"] main {
   color: var(--pplus-text-color, inherit) !important;
 }
 
+html[data-pplus-theme-palette="true"] .margin-wrapper,
+html[data-pplus-theme-palette="true"] .content-body {
+  background-color: var(--pplus-page-background, transparent) !important;
+  color: var(--pplus-text-color, inherit) !important;
+}
+
+html[data-pplus-theme-palette="true"] .content-header,
+html[data-pplus-theme-palette="true"] .content-footer {
+  background-color: var(
+    --pplus-surface-background,
+    var(--pplus-page-background, transparent)
+  ) !important;
+  color: var(--pplus-text-color, inherit) !important;
+  border-color: var(--pplus-border-color, currentColor) !important;
+}
+
 html[data-pplus-theme-palette="true"] .application-navigation,
 html[data-pplus-theme-palette="true"] .application-navigation nav {
   background-color: var(

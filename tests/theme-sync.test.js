@@ -1,7 +1,10 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
 const presets = require("../theme-presets.js");
 const themeSync = require("../theme-sync.js");
+const themeCss = fs.readFileSync(path.join(__dirname, "..", "theme.css"), "utf8");
 
 const settings = {
   activeThemeId: "smpp-smpp",
@@ -71,6 +74,17 @@ test("Smartschool themes map backgrounds, surfaces, borders, text, and overlays"
   assert.equal(root.dataset.pplusThemePalette, undefined);
   assert.equal(values.size, 1);
   assert.equal(values.get("--pplus-accent"), "#123456");
+});
+
+test("portal content surfaces paint the active theme backgrounds", () => {
+  assert.match(
+    themeCss,
+    /html\[data-pplus-theme-palette="true"\]\s+\.content-body\s*\{[^}]*background-color:\s*var\(--pplus-page-background,\s*transparent\)\s*!important;/s
+  );
+  assert.match(
+    themeCss,
+    /html\[data-pplus-theme-palette="true"\]\s+\.content-header,\s*html\[data-pplus-theme-palette="true"\]\s+\.content-footer\s*\{[^}]*background-color:\s*var\(\s*--pplus-surface-background,\s*var\(--pplus-page-background,\s*transparent\)\s*\)\s*!important;/s
+  );
 });
 
 test("imports reject invalid palette values, duplicate IDs, and unsupported settings", () => {
