@@ -1,7 +1,7 @@
 (() => {
   function normalizeColor(color) {
     if (/^#[0-9a-f]{6}$/i.test(color)) return color;
-    const rgb = color.match(/^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);
+    const rgb = color.match(/^rgba?\(\s*(\d+)\s*,?\s*(\d+)\s*,?\s*(\d+)/i);
     if (!rgb) return null;
     return `#${rgb.slice(1, 4).map((value) => Number(value).toString(16).padStart(2, "0")).join("")}`;
   }
@@ -158,7 +158,12 @@
   const LAYOUT_STORAGE_KEY = "pelckmans-portaal-plus-plus:home-layout";
   const ACCENT_STORAGE_KEY = "pelckmans-portaal-plus-plus:accent-color";
   const CONTRAST_COLOR_STORAGE_KEY = "pelckmans-portaal-plus-plus:contrast-color";
+  const ACTIVE_THEME_STORAGE_KEY = "pelckmans-portaal-plus-plus:active-theme";
+  const THEMES_STORAGE_KEY = "pelckmans-portaal-plus-plus:imported-themes";
   const DIGIBOOK_OPEN_HASH_PREFIX = "#pplus-open-digibook=";
+  const DEFAULT_THEME_ID = "pelckmans-default";
+  const THEME_PRESETS = globalThis.PplusThemePresets || [];
+  const THEME_SYNC = globalThis.PplusThemeSync;
   const SECTION_STORAGE_KEYS = new Map([
     ["Gepinde lesmethodes", PINNED_STORAGE_KEY],
     ["Actieve lesmethodes", ACTIVE_STORAGE_KEY]
@@ -179,7 +184,34 @@
   let savedLayout = "big-grid";
   let savedAccentColor = null;
   let savedContrastColor = "auto";
+  let savedActiveThemeId = null;
+  let importedThemes = [];
   let refreshTimer;
+
+  function getAllThemes() {
+    const themesById = new Map();
+    [
+      { id: DEFAULT_THEME_ID, displayName: "Default", cssProperties: {} },
+      ...THEME_PRESETS,
+      ...importedThemes
+    ].forEach((theme) => themesById.set(theme.id, theme));
+    return Array.from(themesById.values());
+  }
+
+  function getTheme(themeId) {
+    return getAllThemes().find((theme) => theme.id === themeId);
+  }
+
+  function colorToHex(color) {
+    if (!color) return null;
+    const probe = document.createElement("span");
+    probe.style.color = color;
+    if (!probe.style.color) return null;
+    document.documentElement.append(probe);
+    const resolved = normalizeColor(getComputedStyle(probe).color);
+    probe.remove();
+    return resolved;
+  }
 
   function getSectionKey(section) {
     const heading = section.querySelector("h2")?.textContent.trim();
@@ -379,27 +411,76 @@
     });
   }
 
-  function applyAccentColor(color) {
-    const selectedColor = /^#[0-9a-f]{6}$/i.test(color || "") ? color : null;
-    const accentColor = selectedColor || DEFAULT_ACCENT_COLOR;
-    savedAccentColor = selectedColor;
-    document.documentElement.style.setProperty("--pplus-accent", accentColor);
-    if (selectedColor) {
-      document.documentElement.dataset.pplusCustomTheme = "true";
+  function applyThemeAppearance() {
+    const root = document.documentElement;
+    const activeTheme = getTheme(savedActiveThemeId);
+    const themeAccent = activeTheme?.cssProperties?.["--color-accent"];
+    const validThemeAccent = THEME_SYNC?.isSafeColor(themeAccent) ? themeAccent : null;
+    const accentColor = /^#[0-9a-f]{6}$/i.test(savedAccentColor || "")
+      ? savedAccentColor
+      : validThemeAccent;
+
+    if (accentColor) {
+      root.style.setProperty("--pplus-accent", accentColor);
+      root.dataset.pplusCustomTheme = "true";
     } else {
-      delete document.documentElement.dataset.pplusCustomTheme;
+      root.style.removeProperty("--pplus-accent");
+      delete root.dataset.pplusCustomTheme;
     }
+
+    const resolvedAccent = colorToHex(accentColor) || DEFAULT_ACCENT_COLOR;
     const colorInput = document.querySelector(".pplus-color-input");
-    if (colorInput && colorInput.value.toLowerCase() !== accentColor.toLowerCase()) {
-      colorInput.value = accentColor;
+    if (colorInput && colorInput.value.toLowerCase() !== resolvedAccent.toLowerCase()) {
+      colorInput.value = resolvedAccent;
     }
+
+    const themeSelect = document.querySelector(".pplus-theme-select");
+    const selectedThemeId = savedActiveThemeId || DEFAULT_THEME_ID;
+    if (themeSelect) {
+      const themes = getAllThemes();
+      const optionsChanged =
+        themeSelect.options.length !== themes.length ||
+        themes.some((theme, index) => {
+          const option = themeSelect.options[index];
+          return !option || option.value !== theme.id || option.textContent !== theme.displayName;
+        });
+      if (optionsChanged) {
+        themeSelect.replaceChildren(...themes.map((theme) => {
+          const option = document.createElement("option");
+          option.value = theme.id;
+          option.textContent = theme.displayName;
+          return option;
+        }));
+      }
+      if (themeSelect.value !== selectedThemeId) themeSelect.value = selectedThemeId;
+    }
+
+    const previewSwatch = document.querySelector(".pplus-theme-preview-swatch");
+    if (previewSwatch) previewSwatch.style.backgroundColor = accentColor || DEFAULT_ACCENT_COLOR;
+    const previewName = document.querySelector(".pplus-theme-preview-name");
+    const activeThemeName = getTheme(selectedThemeId)?.displayName || "Default";
+    if (previewName) previewName.textContent = activeThemeName;
+    const themePreview = document.querySelector(".pplus-theme-preview");
+    if (themePreview) {
+      themePreview.setAttribute(
+        "aria-label",
+        `Accentkleurvoorbeeld voor ${activeThemeName}: ${resolvedAccent}`
+      );
+    }
+
     document.querySelectorAll(".pplus-color-swatch").forEach((swatch) => {
       const selected =
-        selectedColor !== null && swatch.dataset.color.toLowerCase() === selectedColor.toLowerCase();
+        /^#[0-9a-f]{6}$/i.test(savedAccentColor || "") &&
+        swatch.dataset.color.toLowerCase() === savedAccentColor.toLowerCase();
       if (swatch.getAttribute("aria-pressed") !== String(selected)) {
         swatch.setAttribute("aria-pressed", String(selected));
       }
     });
+  }
+
+  function applyAccentColor(color) {
+    savedAccentColor = /^#[0-9a-f]{6}$/i.test(color || "") ? color : null;
+    applyThemeAppearance();
   }
 
   function saveAccentColor(color) {
@@ -437,6 +518,104 @@
         console.error("Pelckmans Portaal++ kon de oorspronkelijke themakleur niet herstellen:", chrome.runtime.lastError.message);
       }
     });
+  }
+
+  function saveActiveTheme(themeId) {
+    const selectedThemeId = themeId === DEFAULT_THEME_ID ? null : themeId;
+    if (selectedThemeId && !getTheme(selectedThemeId)) return;
+    savedActiveThemeId = selectedThemeId;
+    savedAccentColor = null;
+    applyThemeAppearance();
+    chrome.storage.local.set(
+      { [ACTIVE_THEME_STORAGE_KEY]: selectedThemeId, [ACCENT_STORAGE_KEY]: null },
+      () => {
+        if (chrome.runtime.lastError) {
+          console.error("Pelckmans Portaal++ kon het thema niet opslaan:", chrome.runtime.lastError.message);
+        }
+      }
+    );
+  }
+
+  function showThemeMessage(message, isError) {
+    const status = document.querySelector(".pplus-theme-status");
+    if (!status) return;
+    status.textContent = message;
+    status.dataset.error = String(Boolean(isError));
+  }
+
+  function exportThemeSettings() {
+    const bundle = THEME_SYNC.createBundle(getAllThemes(), {
+      activeThemeId: savedActiveThemeId,
+      accentColor: savedAccentColor,
+      contrastColor: savedContrastColor
+    });
+    const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: "application/json" });
+    const downloadUrl = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = downloadUrl;
+    link.download = "pelckmans-portaal-plus-plus-thema-instellingen.json";
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+    showThemeMessage("Thema's en uiterlijkinstellingen geëxporteerd.", false);
+  }
+
+  async function importThemeSettings(file) {
+    if (!file) return;
+    try {
+      if (file.size > THEME_SYNC.MAX_IMPORT_LENGTH) {
+        throw new Error("Het instellingenbestand is te groot (maximaal 256 KB).");
+      }
+      const bundle = THEME_SYNC.validateBundle(await file.text());
+      const presetIds = new Set(THEME_PRESETS.map((theme) => theme.id));
+      const importedRecords = bundle.themes.filter(
+        (theme) => !presetIds.has(theme.id) && theme.id !== DEFAULT_THEME_ID
+      );
+      const mergedThemes = THEME_SYNC.mergeThemes(importedThemes, importedRecords);
+      const allThemeIds = new Set([
+        DEFAULT_THEME_ID,
+        ...THEME_PRESETS.map((theme) => theme.id),
+        ...mergedThemes.map((theme) => theme.id)
+      ]);
+      if (allThemeIds.size - 1 > THEME_SYNC.MAX_THEMES) {
+        throw new Error(`Het maximum van ${THEME_SYNC.MAX_THEMES} thema's is bereikt.`);
+      }
+      const availableIds = new Set([
+        DEFAULT_THEME_ID,
+        ...THEME_PRESETS.map((theme) => theme.id),
+        ...mergedThemes.map((theme) => theme.id)
+      ]);
+      if (bundle.settings.activeThemeId && !availableIds.has(bundle.settings.activeThemeId)) {
+        throw new Error("Het geselecteerde thema staat niet in dit instellingenbestand.");
+      }
+      THEME_SYNC.createBundle([...THEME_PRESETS, ...mergedThemes], bundle.settings);
+
+      const activeThemeId =
+        bundle.settings.activeThemeId === DEFAULT_THEME_ID ? null : bundle.settings.activeThemeId;
+      const storageValues = {
+        [THEMES_STORAGE_KEY]: mergedThemes,
+        [ACTIVE_THEME_STORAGE_KEY]: activeThemeId,
+        [ACCENT_STORAGE_KEY]: bundle.settings.accentColor,
+        [CONTRAST_COLOR_STORAGE_KEY]: bundle.settings.contrastColor
+      };
+      chrome.storage.local.set(storageValues, () => {
+        if (chrome.runtime.lastError) {
+          showThemeMessage(`Importeren mislukt: ${chrome.runtime.lastError.message}`, true);
+          return;
+        }
+        importedThemes = mergedThemes;
+        savedActiveThemeId = activeThemeId;
+        savedAccentColor = bundle.settings.accentColor;
+        savedContrastColor = bundle.settings.contrastColor;
+        applyThemeAppearance();
+        applyContrastColorPreference(savedContrastColor);
+        showThemeMessage(
+          `${bundle.themes.length} thema('s) en de bijbehorende uiterlijkinstellingen verwerkt.`,
+          false
+        );
+      });
+    } catch (error) {
+      showThemeMessage(`Importeren mislukt: ${error.message}`, true);
+    }
   }
 
   function createSettingsIcon() {
@@ -509,17 +688,45 @@
       const themeSettings = document.createElement("div");
       themeSettings.className = "pplus-setting-group";
       const themeTitle = document.createElement("h3");
-      themeTitle.textContent = "Themakleur";
+      themeTitle.textContent = "Thema en kleuren";
       const description = document.createElement("p");
-      description.textContent = "Pas de donkerblauwe kleur van Pelckmans en Portaal++ aan.";
+      description.textContent =
+        "Kies een Smartschool++-thema of herstel de standaardweergave. Thema's passen alleen de accentkleuren aan.";
+      const themeLabel = document.createElement("label");
+      themeLabel.className = "pplus-theme-label";
+      themeLabel.textContent = "Thema";
+      const themeSelect = document.createElement("select");
+      themeSelect.className = "pplus-theme-select";
+      themeSelect.setAttribute("aria-label", "Thema kiezen");
+      getAllThemes().forEach((theme) => {
+        const option = document.createElement("option");
+        option.value = theme.id;
+        option.textContent = theme.displayName;
+        themeSelect.append(option);
+      });
+      themeSelect.value = savedActiveThemeId || DEFAULT_THEME_ID;
+      themeLabel.append(themeSelect);
+
+      const themePreview = document.createElement("div");
+      themePreview.className = "pplus-theme-preview";
+      themePreview.setAttribute("role", "img");
+      const previewSwatch = document.createElement("span");
+      previewSwatch.className = "pplus-theme-preview-swatch";
+      previewSwatch.setAttribute("aria-hidden", "true");
+      const previewName = document.createElement("span");
+      previewName.className = "pplus-theme-preview-name";
+      themePreview.append(previewSwatch, previewName);
+
       const label = document.createElement("label");
       label.className = "pplus-color-label";
-      label.textContent = "Kies een kleur";
+      label.textContent = "Aangepaste accentkleur";
       const colorInput = document.createElement("input");
       colorInput.className = "pplus-color-input";
       colorInput.type = "color";
-      colorInput.value = savedAccentColor || DEFAULT_ACCENT_COLOR;
-      colorInput.setAttribute("aria-label", "Themakleur kiezen");
+      colorInput.value = savedAccentColor || colorToHex(
+        getTheme(savedActiveThemeId)?.cssProperties?.["--color-accent"]
+      ) || DEFAULT_ACCENT_COLOR;
+      colorInput.setAttribute("aria-label", "Aangepaste accentkleur kiezen");
       label.append(colorInput);
 
       const contrastLabel = document.createElement("label");
@@ -542,10 +749,10 @@
       contrastLabel.append(contrastSelect);
 
       const resetColor = createButton(
-        "Oorspronkelijke Pelckmans-kleur herstellen",
+        "Aangepaste accentkleur wissen",
         "reset-color",
         "pplus-reset-color",
-        "Herstel oorspronkelijke kleur"
+        "Wis aangepaste accentkleur"
       );
 
       const swatches = document.createElement("div");
@@ -565,7 +772,47 @@
         swatches.append(swatch);
       });
 
-      themeSettings.append(themeTitle, description, label, contrastLabel, resetColor, swatches);
+      const transferDescription = document.createElement("p");
+      transferDescription.textContent =
+        "Deel thema's en uiterlijkinstellingen veilig tussen extensies met een JSON-bestand.";
+      const transferActions = document.createElement("div");
+      transferActions.className = "pplus-theme-transfer";
+      const importButton = createButton(
+        "Thema-instellingen importeren uit JSON",
+        "import-themes",
+        "pplus-theme-transfer-button",
+        "Importeren"
+      );
+      const exportButton = createButton(
+        "Thema-instellingen exporteren naar JSON",
+        "export-themes",
+        "pplus-theme-transfer-button",
+        "Exporteren"
+      );
+      const importInput = document.createElement("input");
+      importInput.className = "pplus-theme-import-input";
+      importInput.type = "file";
+      importInput.accept = ".json,application/json";
+      importInput.setAttribute("aria-label", "JSON-instellingenbestand kiezen");
+      transferActions.append(importButton, exportButton, importInput);
+      const transferStatus = document.createElement("p");
+      transferStatus.className = "pplus-theme-status";
+      transferStatus.setAttribute("role", "status");
+      transferStatus.setAttribute("aria-live", "polite");
+
+      themeSettings.append(
+        themeTitle,
+        description,
+        themeLabel,
+        themePreview,
+        label,
+        contrastLabel,
+        resetColor,
+        swatches,
+        transferDescription,
+        transferActions,
+        transferStatus
+      );
 
       const layoutSettings = document.createElement("div");
       layoutSettings.className = "pplus-setting-group pplus-layout-setting";
@@ -578,7 +825,7 @@
     }
 
     if (settings.parentElement !== navigation) navigation.append(settings);
-    if (shouldApplyInitialColor) applyAccentColor(savedAccentColor);
+    if (shouldApplyInitialColor) applyThemeAppearance();
   }
 
   function refresh() {
@@ -657,6 +904,20 @@
       return;
     }
 
+    if (action === "import-themes") {
+      document.querySelector(".pplus-theme-import-input")?.click();
+      return;
+    }
+
+    if (action === "export-themes") {
+      try {
+        exportThemeSettings();
+      } catch (error) {
+        showThemeMessage(`Exporteren mislukt: ${error.message}`, true);
+      }
+      return;
+    }
+
     const section = button.closest("section");
     if (!section || !getSectionKey(section)) return;
 
@@ -695,8 +956,16 @@
   document.addEventListener("change", (event) => {
     if (event.target.matches?.(".pplus-color-input")) {
       saveAccentColor(event.target.value);
+    } else if (event.target.matches?.(".pplus-theme-select")) {
+      saveActiveTheme(event.target.value);
     } else if (event.target.matches?.(".pplus-contrast-select")) {
       saveContrastColor(event.target.value);
+    } else if (event.target.matches?.(".pplus-theme-import-input")) {
+      const input = event.target;
+      const file = input.files?.[0];
+      importThemeSettings(file).finally(() => {
+        input.value = "";
+      });
     }
   });
 
@@ -757,24 +1026,48 @@
       const nextColor = changes[ACCENT_STORAGE_KEY].newValue;
       applyAccentColor(nextColor);
     }
+    if (changes[ACTIVE_THEME_STORAGE_KEY]) {
+      savedActiveThemeId = changes[ACTIVE_THEME_STORAGE_KEY].newValue || null;
+      applyThemeAppearance();
+    }
+    if (changes[THEMES_STORAGE_KEY]) {
+      importedThemes = Array.isArray(changes[THEMES_STORAGE_KEY].newValue)
+        ? changes[THEMES_STORAGE_KEY].newValue
+        : [];
+      applyThemeAppearance();
+    }
     if (changes[CONTRAST_COLOR_STORAGE_KEY]) {
       applyContrastColorPreference(changes[CONTRAST_COLOR_STORAGE_KEY].newValue);
     }
     scheduleRefresh();
   });
 
-  chrome.storage.local.get([LAYOUT_STORAGE_KEY, ACCENT_STORAGE_KEY, CONTRAST_COLOR_STORAGE_KEY], (result) => {
-    if (chrome.runtime.lastError) {
-      console.error("Pelckmans Portaal++ kon de thema-instellingen niet laden:", chrome.runtime.lastError.message);
-    } else {
-      const layout = result[LAYOUT_STORAGE_KEY];
-      savedLayout = LAYOUTS.has(layout) ? layout : "big-grid";
-      const accentColor = result[ACCENT_STORAGE_KEY];
-      applyAccentColor(accentColor);
-      applyContrastColorPreference(result[CONTRAST_COLOR_STORAGE_KEY]);
+  chrome.storage.local.get(
+    [
+      LAYOUT_STORAGE_KEY,
+      ACCENT_STORAGE_KEY,
+      CONTRAST_COLOR_STORAGE_KEY,
+      ACTIVE_THEME_STORAGE_KEY,
+      THEMES_STORAGE_KEY
+    ],
+    (result) => {
+      if (chrome.runtime.lastError) {
+        console.error("Pelckmans Portaal++ kon de thema-instellingen niet laden:", chrome.runtime.lastError.message);
+      } else {
+        const layout = result[LAYOUT_STORAGE_KEY];
+        savedLayout = LAYOUTS.has(layout) ? layout : "big-grid";
+        const accentColor = result[ACCENT_STORAGE_KEY];
+        savedAccentColor = /^#[0-9a-f]{6}$/i.test(accentColor || "") ? accentColor : null;
+        savedActiveThemeId = typeof result[ACTIVE_THEME_STORAGE_KEY] === "string"
+          ? result[ACTIVE_THEME_STORAGE_KEY]
+          : null;
+        importedThemes = Array.isArray(result[THEMES_STORAGE_KEY]) ? result[THEMES_STORAGE_KEY] : [];
+        applyContrastColorPreference(result[CONTRAST_COLOR_STORAGE_KEY]);
+        applyThemeAppearance();
+      }
+      scheduleRefresh();
     }
-    scheduleRefresh();
-  });
+  );
 
   new MutationObserver(scheduleRefresh).observe(document.documentElement, {
     childList: true,

@@ -29,13 +29,13 @@
   "content_scripts": [
     {
       "matches": ["https://www.pelckmansportaal.be/*"],
-      "js": ["content.js"],
+      "js": ["theme-presets.js", "theme-sync.js", "content.js"],
       "css": ["content.css", "theme.css"],
       "run_at": "document_idle"
     },
     {
       "matches": ["https://digiboek.pelckmansportaal.be/*"],
-      "js": ["theme.js"],
+      "js": ["theme-presets.js", "theme-sync.js", "theme.js"],
       "css": ["theme.css"],
       "run_at": "document_idle"
     }
