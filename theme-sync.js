@@ -10,6 +10,16 @@
   const COLOR_FUNCTION_PATTERN =
     /^(?:rgb|rgba|hsl|hsla|hwb|lab|lch|oklab|oklch|color)\(\s*[a-z0-9.%/,+\s-]+\)$/i;
   const CONTRAST_COLORS = new Set(["auto", "black", "white"]);
+  const PALETTE_STYLE_PROPERTIES = [
+    "--pplus-page-background",
+    "--pplus-surface-background",
+    "--pplus-elevated-background",
+    "--pplus-border-color",
+    "--pplus-text-color",
+    "--pplus-secondary-text-color",
+    "--pplus-sidebar-background",
+    "--pplus-overlay-background"
+  ];
 
   function getByteLength(value) {
     return new TextEncoder().encode(value).length;
@@ -20,6 +30,59 @@
     const matchesColorSyntax = HEX_COLOR_PATTERN.test(value) || COLOR_FUNCTION_PATTERN.test(value);
     if (!matchesColorSyntax) return false;
     return typeof CSS === "undefined" || CSS.supports("color", value);
+  }
+
+  function getPaletteVariables(theme) {
+    const properties = theme?.cssProperties || {};
+    const palette = {};
+    const mappings = [
+      ["--pplus-page-background", "--color-base00"],
+      ["--pplus-surface-background", "--color-base01"],
+      ["--pplus-elevated-background", "--color-base02"],
+      ["--pplus-border-color", "--color-base03"],
+      ["--pplus-sidebar-background", "--color-homepage-sidebars-bg"],
+      ["--pplus-overlay-background", "--darken-background"]
+    ];
+
+    mappings.forEach(([target, source]) => {
+      if (isSafeColor(properties[source])) palette[target] = properties[source];
+    });
+
+    const textColor = isSafeColor(properties["--color-text"])
+      ? properties["--color-text"]
+      : properties["--color-splashtext"];
+    const secondaryTextColor = isSafeColor(properties["--color-splashtext"])
+      ? properties["--color-splashtext"]
+      : textColor;
+    if (isSafeColor(textColor)) palette["--pplus-text-color"] = textColor;
+    if (isSafeColor(secondaryTextColor)) {
+      palette["--pplus-secondary-text-color"] = secondaryTextColor;
+    }
+
+    return palette;
+  }
+
+  function applyPalette(root, theme) {
+    const palette = getPaletteVariables(theme);
+    PALETTE_STYLE_PROPERTIES.forEach((property) => {
+      if (palette[property]) {
+        root.style.setProperty(property, palette[property]);
+      } else {
+        root.style.removeProperty(property);
+      }
+    });
+
+    const hasBackgroundPalette = Boolean(
+      palette["--pplus-page-background"] ||
+      palette["--pplus-surface-background"] ||
+      palette["--pplus-elevated-background"]
+    );
+    if (hasBackgroundPalette) {
+      root.dataset.pplusThemePalette = "true";
+    } else {
+      delete root.dataset.pplusThemePalette;
+    }
+    return palette;
   }
 
   function isThemeRecord(theme) {
@@ -136,6 +199,8 @@
     MAX_IMPORT_LENGTH,
     MAX_THEMES,
     isSafeColor,
+    getPaletteVariables,
+    applyPalette,
     isThemeRecord,
     validateBundle,
     mergeThemes,

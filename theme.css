@@ -1,3 +1,79 @@
+html[data-pplus-theme-palette="true"],
+html[data-pplus-theme-palette="true"] * {
+  --color-bg-primary: var(--pplus-page-background) !important;
+  --color-bg-secondary: var(--pplus-surface-background, var(--pplus-page-background)) !important;
+  --color-bg-tertiary: var(
+    --pplus-elevated-background,
+    var(--pplus-surface-background, var(--pplus-page-background))
+  ) !important;
+  --color-bg-elevated: var(
+    --pplus-elevated-background,
+    var(--pplus-surface-background, var(--pplus-page-background))
+  ) !important;
+  --color-bg-surface: var(--pplus-surface-background, var(--pplus-page-background)) !important;
+  --color-text-primary: var(--pplus-text-color, inherit) !important;
+  --color-text-secondary: var(--pplus-secondary-text-color, var(--pplus-text-color, inherit)) !important;
+  --color-text-tertiary: var(--pplus-secondary-text-color, var(--pplus-text-color, inherit)) !important;
+  --color-border-subtle: var(--pplus-border-color, currentColor) !important;
+  --color-border-default: var(--pplus-border-color, currentColor) !important;
+  --color-border-strong: var(--pplus-border-color, currentColor) !important;
+}
+
+html[data-pplus-theme-palette="true"],
+html[data-pplus-theme-palette="true"] body,
+html[data-pplus-theme-palette="true"] #root,
+html[data-pplus-theme-palette="true"] #app,
+html[data-pplus-theme-palette="true"] main {
+  background-color: var(--pplus-page-background, transparent) !important;
+  color: var(--pplus-text-color, inherit) !important;
+}
+
+html[data-pplus-theme-palette="true"] .application-navigation,
+html[data-pplus-theme-palette="true"] .application-navigation nav {
+  background-color: var(
+    --pplus-sidebar-background,
+    var(--pplus-surface-background, var(--pplus-page-background))
+  ) !important;
+  color: var(--pplus-text-color, inherit) !important;
+  border-color: var(--pplus-border-color, currentColor) !important;
+}
+
+html[data-pplus-theme-palette="true"] .modules-container > .module,
+html[data-pplus-theme-palette="true"] .modules-container article,
+html[data-pplus-theme-palette="true"] .modules-container article > a > div:first-child,
+html[data-pplus-theme-palette="true"] .pbb-sidebar__method,
+html[data-pplus-theme-palette="true"] .pbb-sidebar__tools,
+html[data-pplus-theme-palette="true"] .pbb-sidebar__drawer,
+html[data-pplus-theme-palette="true"] .pbb-sidebar__navigation,
+html[data-pplus-theme-palette="true"] .pbb-sidebar__spacer,
+html[data-pplus-theme-palette="true"] .pplus-setting-group {
+  background-color: var(--pplus-surface-background, var(--pplus-page-background)) !important;
+  color: var(--pplus-text-color, inherit) !important;
+  border-color: var(--pplus-border-color, currentColor) !important;
+}
+
+html[data-pplus-theme-palette="true"] .pbb-sidebar__divider {
+  background-color: var(--pplus-border-color, currentColor) !important;
+}
+
+html[data-pplus-theme-palette="true"] [role="dialog"],
+html[data-pplus-theme-palette="true"] dialog,
+html[data-pplus-theme-palette="true"] .szh-menu,
+html[data-pplus-theme-palette="true"] .pbb-sidebar__menu,
+html[data-pplus-theme-palette="true"] .pplus-settings-panel {
+  background-color: var(
+    --pplus-elevated-background,
+    var(--pplus-surface-background, var(--pplus-page-background))
+  ) !important;
+  color: var(--pplus-text-color, inherit) !important;
+  border-color: var(--pplus-border-color, currentColor) !important;
+}
+
+html[data-pplus-theme-palette="true"] dialog::backdrop,
+html[data-pplus-theme-palette="true"] .modal-backdrop {
+  background-color: var(--pplus-overlay-background, rgb(0 0 0 / 40%)) !important;
+}
+
 html[data-pplus-custom-theme="true"],
 html[data-pplus-custom-theme="true"] * {
   --dark-blue: var(--pplus-accent, #17365d) !important;
@@ -20,13 +96,7 @@ html[data-pplus-custom-theme="true"] * {
   --super-module-primary-color: var(--pplus-accent, #027390) !important;
 }
 
-html[data-pplus-custom-theme="true"] .pbb-sidebar,
-html[data-pplus-custom-theme="true"] .pbb-sidebar__method,
-html[data-pplus-custom-theme="true"] .pbb-sidebar__divider,
-html[data-pplus-custom-theme="true"] .pbb-sidebar__tools,
-html[data-pplus-custom-theme="true"] .pbb-sidebar__drawer,
-html[data-pplus-custom-theme="true"] .pbb-sidebar__navigation,
-html[data-pplus-custom-theme="true"] .pbb-sidebar__spacer {
+html[data-pplus-custom-theme="true"] .pbb-sidebar {
   background-color: var(--pplus-accent, #027390) !important;
 }
 

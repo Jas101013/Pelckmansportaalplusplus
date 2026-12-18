@@ -9,10 +9,14 @@
   let savedActiveThemeId = null;
   let importedThemes = [];
 
-  function getActiveThemeAccent() {
+  function getActiveTheme() {
     const themes = [...(globalThis.PplusThemePresets || []), ...importedThemes];
-    const theme = themes.find((item) => item.id === savedActiveThemeId);
-    const accent = theme?.cssProperties?.["--color-accent"];
+    return themes.find((item) => item.id === savedActiveThemeId);
+  }
+
+  function getActiveThemeAccent(theme) {
+    const activeTheme = theme || getActiveTheme();
+    const accent = activeTheme?.cssProperties?.["--color-accent"];
     return globalThis.PplusThemeSync?.isSafeColor(accent) ? accent : null;
   }
 
@@ -61,8 +65,12 @@
 
   function applyTheme() {
     const root = document.documentElement;
+    const activeTheme = getActiveTheme();
+    globalThis.PplusThemeSync?.applyPalette(root, activeTheme);
     const accentColor =
-      /^#[0-9a-f]{6}$/i.test(savedAccentColor || "") ? savedAccentColor : getActiveThemeAccent();
+      /^#[0-9a-f]{6}$/i.test(savedAccentColor || "")
+        ? savedAccentColor
+        : getActiveThemeAccent(activeTheme);
     if (accentColor) {
       root.style.setProperty("--pplus-accent", accentColor);
       root.style.setProperty("--pplus-contrast-color", getContrastColor(accentColor, savedContrastColor));

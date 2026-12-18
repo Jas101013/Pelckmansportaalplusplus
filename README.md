@@ -17,7 +17,8 @@ geen gegevens in je Pelckmans-account.
   alle weergave- en themaopties.
 - Kies daar **Default** om de oorspronkelijke Pelckmans-weergave te herstellen,
   of selecteer een van de 70 Smartschool++-thema's. De thema's passen de
-  accentkleuren aan; de indeling en achtergrond van het portaal blijven intact.
+  accent-, achtergrond-, oppervlakte-, rand- en tekstkleuren aan; de indeling
+  van het portaal blijft intact.
   De ingebouwde kleurpaletten zijn afkomstig uit de
   [Smartschool++-themadefinitie](https://raw.githubusercontent.com/Jas101013/my-smpp/main/extension/background-scripts/data/themes.json).
 - Stel optioneel een eigen accentkleur in en kies de contrastkleur voor de
