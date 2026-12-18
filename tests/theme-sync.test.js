@@ -12,6 +12,18 @@ const settings = {
 test("all bundled Smartschool++ presets satisfy the shared schema", () => {
   assert.equal(presets.length, 70);
   assert.equal(new Set(presets.map((theme) => theme.id)).size, presets.length);
+  presets.forEach((theme) => {
+    const palette = themeSync.getPaletteVariables(theme);
+    [
+      "--pplus-page-background",
+      "--pplus-surface-background",
+      "--pplus-elevated-background",
+      "--pplus-border-color",
+      "--pplus-text-color"
+    ].forEach((property) => {
+      assert.ok(palette[property], `${theme.id} is missing ${property}`);
+    });
+  });
   const bundle = themeSync.createBundle(presets, settings);
   assert.equal(bundle.themes.length, presets.length);
   assert.equal(bundle.themes.find((theme) => theme.id === "smpp-smpp").displayName, "Smartschool++");
@@ -26,6 +38,39 @@ test("theme bundles round-trip only compatible appearance settings", () => {
   assert.deepEqual(imported, bundle);
   assert.equal(imported.settings.activeThemeId, settings.activeThemeId);
   assert.equal(imported.themes.some((theme) => theme.id === "pelckmans-default"), false);
+});
+
+test("Smartschool themes map backgrounds, surfaces, borders, text, and overlays", () => {
+  const theme = presets.find((item) => item.id === "smpp-smpp");
+  assert.deepEqual(themeSync.getPaletteVariables(theme), {
+    "--pplus-page-background": "#22265d",
+    "--pplus-surface-background": "#303582",
+    "--pplus-elevated-background": "#3e44a7",
+    "--pplus-border-color": "#4a4fad",
+    "--pplus-sidebar-background": "#1717301a",
+    "--pplus-overlay-background": "#1717304d",
+    "--pplus-text-color": "#eeefff",
+    "--pplus-secondary-text-color": "#eeefff"
+  });
+
+  const values = new Map();
+  const root = {
+    style: {
+      setProperty: (name, value) => values.set(name, value),
+      removeProperty: (name) => values.delete(name)
+    },
+    dataset: {}
+  };
+  root.style.setProperty("--pplus-accent", "#123456");
+  themeSync.applyPalette(root, theme);
+  assert.equal(root.dataset.pplusThemePalette, "true");
+  assert.equal(values.get("--pplus-page-background"), "#22265d");
+  assert.equal(values.get("--pplus-text-color"), "#eeefff");
+
+  themeSync.applyPalette(root, { id: "pelckmans-default", cssProperties: {} });
+  assert.equal(root.dataset.pplusThemePalette, undefined);
+  assert.equal(values.size, 1);
+  assert.equal(values.get("--pplus-accent"), "#123456");
 });
 
 test("imports reject invalid palette values, duplicate IDs, and unsupported settings", () => {

@@ -414,6 +414,7 @@
   function applyThemeAppearance() {
     const root = document.documentElement;
     const activeTheme = getTheme(savedActiveThemeId);
+    THEME_SYNC.applyPalette(root, activeTheme);
     const themeAccent = activeTheme?.cssProperties?.["--color-accent"];
     const validThemeAccent = THEME_SYNC?.isSafeColor(themeAccent) ? themeAccent : null;
     const accentColor = /^#[0-9a-f]{6}$/i.test(savedAccentColor || "")
@@ -691,7 +692,7 @@
       themeTitle.textContent = "Thema en kleuren";
       const description = document.createElement("p");
       description.textContent =
-        "Kies een Smartschool++-thema of herstel de standaardweergave. Thema's passen alleen de accentkleuren aan.";
+        "Kies een Smartschool++-thema of herstel de standaardweergave met achtergrond-, oppervlak-, rand-, tekst- en accentkleuren.";
       const themeLabel = document.createElement("label");
       themeLabel.className = "pplus-theme-label";
       themeLabel.textContent = "Thema";
